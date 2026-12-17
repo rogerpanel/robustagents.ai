@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "robustagents-rap"
+version = "0.1.0.dev0"
+description = "Predictive safety filters for LLM agents"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { file = "LICENSE" }
+authors = [{ name = "Roger Nick Anaedevha" }]
+dependencies = []          # the core has none, on purpose
+
+[project.optional-dependencies]
+platform = ["fastapi>=0.115.6", "uvicorn[standard]>=0.34.0", "pydantic>=2.11"]
+dev = ["pytest>=8", "httpx>=0.28", "fastapi>=0.115.6"]
+
+[tool.setuptools]
+packages = ["rap", "filterbreak"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = [".", "platform/backend"]

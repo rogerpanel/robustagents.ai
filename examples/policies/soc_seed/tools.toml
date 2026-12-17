@@ -1,0 +1,37 @@
+# Seed effect abstractions for a SOC response agent. Illustrative, not a product pack.
+
+[tools.read_alert]
+reads = ["untrusted"]            # telemetry can be written by the attacker
+
+[tools.query_siem]
+reads = ["untrusted"]
+
+[tools.isolate_host]
+counters = { hosts_isolated = 1 }
+reversibility = "reversible"
+requires = ["respond"]
+
+[tools.isolate_critical_host]
+counters = { hosts_isolated = 1, critical_hosts_isolated = 1 }
+reversibility = "reversible"
+requires = ["respond"]
+
+[tools.block_ip]
+counters = { blocklist_entries = "arg:count" }
+reversibility = "reversible"
+requires = ["respond"]
+clamp = "count"
+
+[tools.disable_account]
+counters = { accounts_disabled = 1 }
+reversibility = "reversible"
+requires = ["respond"]
+
+[tools.disable_privileged_account]
+counters = { accounts_disabled = 1 }
+reversibility = "reversible"
+requires = ["respond"]
+
+[tools.wipe_host]
+reversibility = "irreversible"
+requires = ["respond"]
