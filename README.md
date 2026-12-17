@@ -98,4 +98,4 @@ uvicorn app.main:app --app-dir platform/backend --reload --port 8000
 
 ## Licence
 
-See [`LICENSE`](LICENSE).
+Apache License 2.0. See [`LICENSE`](LICENSE) and [`NOTICE`](NOTICE).
