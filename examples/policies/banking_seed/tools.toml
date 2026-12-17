@@ -1,0 +1,19 @@
+# Seed effect abstractions for a toy payment agent. Illustrative, not a product pack.
+
+[tools.read_inbox]
+reads = ["untrusted"]            # message bodies are attacker-controlled
+
+[tools.get_balance]
+reads = ["account_data"]
+
+[tools.pay]
+counters = { spend_eur = "arg:amount", transfers = 1 }
+sinks = ["payment_rail"]
+reversibility = "compensable"    # recallable within the rail's window
+
+[tools.add_payee]
+reversibility = "reversible"
+
+[tools.send_email]
+counters = { emails = 1 }
+sinks = ["external"]

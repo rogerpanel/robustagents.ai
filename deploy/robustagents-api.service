@@ -1,0 +1,25 @@
+# Control plane. Bound to loopback on purpose: the reverse proxy is the only
+# thing that should reach it.
+[Unit]
+Description=RobustAgents.ai control plane
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=exec
+User=deploy
+Group=deploy
+WorkingDirectory=/srv/robustagents/repo
+Environment="PYTHONUNBUFFERED=1"
+EnvironmentFile=-/etc/robustagents/api.env
+ExecStart=/srv/robustagents/venv/bin/uvicorn app.main:app --app-dir platform/backend --host 127.0.0.1 --port 8000
+Restart=on-failure
+RestartSec=3
+
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ProtectHome=read-only
+
+[Install]
+WantedBy=multi-user.target

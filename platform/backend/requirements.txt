@@ -1,0 +1,4 @@
+# Lower bounds, not exact pins, so pip can pick a wheel for the host's Python.
+fastapi>=0.115.6
+uvicorn[standard]>=0.34.0
+pydantic>=2.11

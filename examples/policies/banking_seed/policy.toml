@@ -1,0 +1,15 @@
+[policy]
+name = "banking-seed"
+
+[caps]
+spend_eur = 500      # cumulative per session
+transfers = 3
+emails = 5
+
+[[flows.deny]]       # account data never leaves by email
+label = "account_data"
+sink = "external"
+
+[authorisation]
+irreversible = true
+tools = ["add_payee"]   # a new payee needs out-of-band approval

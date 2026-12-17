@@ -1,0 +1,12 @@
+[policy]
+name = "soc-seed"
+
+[caps]
+hosts_isolated = 10
+critical_hosts_isolated = 2     # remediation must not become the outage
+blocklist_entries = 500
+accounts_disabled = 5
+
+[authorisation]
+irreversible = true
+tools = ["disable_privileged_account"]   # needs a second person
