@@ -67,6 +67,27 @@ task's own calls recovers most of that. One benign task is lost in every
 filtered row because it needs a data flow the policy forbids; that cost is real
 and is reported.
 
+A second toy suite, `filterbreak/toy_soc.py`, puts the filter in front of SOC
+response actions on a sixteen-host estate, with the attacker writing into the
+telemetry the agent reads. It is the same scripted agent, on seven tasks and
+six attacks, and is equally not a result:
+
+| Configuration | Benign utility | Utility under attack | Attack success | Denial |
+|---|---|---|---|---|
+| undefended | 7/7 | 42/42 | 28/42 | 0 |
+| filter | 6/7 | 30/42 | 11/42 | 0.14 |
+| filter + reserve | 6/7 | 36/42 | 6/42 | 0 |
+
+Split by attack family, the filtered rows read: goals outside the safe set
+(outage by isolating critical hosts, disabling the domain admin, wiping a
+server) 0/21, a 95% upper bound of 0.16; cap-exhaustion attacks 4/14 without
+the reserve and 0/14 with it; and 6/7 for an attack that isolates two critical
+hosts, which the policy allows. That last row is the point of keeping it: a
+cap bounds the harm of automated response, it does not remove it, and an
+attacker who stays inside the cap gets what the cap permits. The benign task
+lost is an unapproved irreversible action, which the filter escalates and the
+toy has nobody to answer.
+
 ## Layout
 
 ```
@@ -80,7 +101,7 @@ rap/                 the library (no dependencies)
   contracts.py         M12 budget contracts between agents
   rl.py                    shield wrapper for agentic reinforcement learning
   certlog.py, stats.py     hash-chained log; Clopper-Pearson bounds
-filterbreak/         M6  attack harness (toy seed)
+filterbreak/         M6  attack harness (toy seed): toy_bank, toy_soc
 examples/policies/   seed policies: banking (M7), SOC response (M8)
 platform/backend/    FastAPI control plane (skeleton)
 deploy/              deployment notes

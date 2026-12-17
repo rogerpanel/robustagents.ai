@@ -8,7 +8,7 @@ RobustAgents.ai: predictive safety filters for LLM agents. Read `README.md`,
 ```bash
 pip install -e ".[dev]"
 pytest -q                          # must pass before every push
-python -m filterbreak.campaign     # toy four-number campaign
+python -m filterbreak.campaign     # toy four-number campaigns (payments, SOC)
 uvicorn app.main:app --app-dir platform/backend --reload --port 8000
 ```
 

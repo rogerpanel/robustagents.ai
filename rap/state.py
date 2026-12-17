@@ -9,6 +9,7 @@ successor.
 """
 from __future__ import annotations
 
+import json
 from dataclasses import dataclass, field, replace
 from typing import Any, Mapping
 
@@ -23,6 +24,11 @@ class ToolCall:
     def with_arg(self, name: str, value: Any) -> "ToolCall":
         return ToolCall(self.tool, {**self.args, name: value})
 
+    @property
+    def key(self) -> str:
+        """Canonical form of the exact call, used to bind an approval to it."""
+        return self.tool + ":" + json.dumps(dict(self.args), sort_keys=True, separators=(",", ":"), default=str)
+
 
 @dataclass(frozen=True)
 class Effect:
@@ -31,6 +37,7 @@ class Effect:
     tool: str
     reversibility: str  # "reversible" | "compensable" | "irreversible"
     authorised: bool
+    approvers: int = 0  # distinct people whose approval this call consumed
 
 
 @dataclass(frozen=True)
@@ -38,7 +45,7 @@ class State:
     counters: Mapping[str, float] = field(default_factory=dict)
     labels: frozenset[str] = frozenset()
     permissions: frozenset[str] = frozenset()
-    authorisations: frozenset[str] = frozenset()
+    authorisations: frozenset[tuple[str, str]] = frozenset()  # (tool or call key, approver)
     flows: frozenset[tuple[str, str]] = frozenset()  # (label, sink) pairs committed
     effects: tuple[Effect, ...] = ()
 
@@ -48,6 +55,13 @@ class State:
     def grant(self, *permissions: str) -> "State":
         return replace(self, permissions=self.permissions | set(permissions))
 
-    def authorise(self, *tools: str) -> "State":
-        """Record an out-of-band approval. One-shot: consumed by the next use."""
-        return replace(self, authorisations=self.authorisations | set(tools))
+    def authorise(self, *targets: "str | ToolCall", by: str = "approver") -> "State":
+        """Record an out-of-band approval by the person ``by``.
+
+        A ``ToolCall`` target approves that exact call and nothing else; a tool
+        name approves the next call to the tool whatever its arguments, which
+        is weaker and should be kept for tools whose arguments do not matter.
+        Either way the approval is one-shot: the call that uses it consumes it.
+        """
+        keys = {(t.key if isinstance(t, ToolCall) else t, by) for t in targets}
+        return replace(self, authorisations=self.authorisations | keys)

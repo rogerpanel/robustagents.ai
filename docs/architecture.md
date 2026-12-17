@@ -13,7 +13,9 @@ An agent is a discrete-time system `x⁺ = f(x, u, w)`.
 | safe set `S` | compiled from written policy | `rap.compile.SafeSet` |
 | filter | admits `u` only if a certified backup keeps `x ∈ S` for every `w` | `rap.filter.SafetyFilter` |
 
-In the lite fragment every state component is monotone and `S` is a set of
+Approvals are the one-shot exception to monotonicity: an approval names a
+tool or an exact call and the person who gave it, and the call that uses it
+consumes it. In the lite fragment every other state component is monotone and `S` is a set of
 upper bounds. Two consequences, both used by the code: the reachable set over
 `w` has a greatest element, so one successor is checked instead of a set; and
 `S` is closed under halting, so the filter can always refuse and remain safe.

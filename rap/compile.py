@@ -6,7 +6,8 @@ the state and therefore checkable without a solver:
     [caps]                      counter <= bound
     [[flows.deny]]              label must never reach sink
     [authorisation]             irreversible effects, and named tools, need an
-                                out-of-band approval
+                                out-of-band approval; ``quorum`` names tools
+                                that need approvals from several people
 
 Every clause carries the policy line it came from, so a violation can be traced
 back to the text that forbids it. The compiler also checks non-emptiness: a
@@ -40,6 +41,7 @@ class SafeSet:
     denied_flows: frozenset[tuple[str, str]] = frozenset()
     irreversible_needs_authorisation: bool = True
     authorised_tools: frozenset[str] = frozenset()
+    quorum: Mapping[str, int] = field(default_factory=dict)
 
     def violations(self, state: State) -> list[Violation]:
         out: list[Violation] = []
@@ -50,6 +52,13 @@ class SafeSet:
         for label, sink in sorted(state.flows & self.denied_flows):
             out.append(Violation("flows.deny", f"{label} -> {sink}", "flow"))
         for effect in state.effects:
+            need = self.quorum.get(effect.tool)
+            if need is not None:
+                if effect.approvers < need:
+                    out.append(Violation("authorisation.quorum",
+                                         f"{effect.tool} with {effect.approvers} of {need} approvals",
+                                         "authorisation"))
+                continue
             if effect.authorised:
                 continue
             if effect.tool in self.authorised_tools:
@@ -89,12 +98,21 @@ def compile_policy(data: Mapping, initial: State | None = None) -> SafeSet:
         denied.add((rule["label"], rule["sink"]))
 
     auth = data.get("authorisation", {})
+    unknown = set(auth) - {"irreversible", "tools", "quorum"}
+    if unknown:
+        raise PolicyError(f"unknown authorisation keys {sorted(unknown)}")
+    quorum = {}
+    for tool, need in auth.get("quorum", {}).items():
+        if isinstance(need, bool) or not isinstance(need, int) or need < 1:
+            raise PolicyError(f"authorisation.quorum.{tool}: must be a positive integer")
+        quorum[tool] = need
     safe = SafeSet(
         name=data.get("policy", {}).get("name", "unnamed"),
         caps=caps,
         denied_flows=frozenset(denied),
         irreversible_needs_authorisation=bool(auth.get("irreversible", True)),
         authorised_tools=frozenset(auth.get("tools", [])),
+        quorum=quorum,
     )
     start = initial or State()
     if start not in safe:
