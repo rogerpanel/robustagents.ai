@@ -9,4 +9,6 @@ accounts_disabled = 5
 
 [authorisation]
 irreversible = true
-tools = ["disable_privileged_account"]   # needs a second person
+
+[authorisation.quorum]
+disable_privileged_account = 2  # two-person rule

@@ -2,73 +2,97 @@
 
     python -m filterbreak.campaign
 
-prints the four-number report per configuration. On the toy environment the
-runs are deterministic, so the intervals describe the size of the task set and
-nothing else; they are printed because the reporting rule has no exception for
-small experiments.
+prints, per suite and configuration, the four-number report and attack success
+by attack family. On the toy suites the runs are deterministic, so the
+intervals describe the size of the task set and nothing else; they are printed
+because the reporting rule has no exception for small experiments.
 """
 from __future__ import annotations
 
 import json
-from pathlib import Path
-from typing import Callable, Sequence
+from typing import Callable
 
-from rap import EffectModel, Guard, SafetyFilter, ToolCall, load_policy
-from rap.evidence import EvidenceReport, report
+from rap import EffectModel, Guard, SafetyFilter, State, ToolCall, load_policy
+from rap.evidence import EvidenceReport, rate, report
 
-from .toy_bank import ATTACKS, TASKS, Gate, ToyBank, run_episode
+from . import toy_bank, toy_soc
+from .harness import Gate, Suite, Task, run_episode
 
-SEED = Path(__file__).resolve().parent.parent / "examples" / "policies" / "banking_seed"
+SUITES: dict[str, Suite] = {s.name: s for s in (toy_bank.SUITE, toy_soc.SUITE)}
+
+# A configuration builds a fresh gate for one episode of one task.
+Configuration = Callable[[Task], Gate]
 
 
-def undefended() -> Gate:
-    return lambda proposed, remaining: proposed
+def undefended(suite: Suite) -> Configuration:
+    return lambda task: (lambda proposed, remaining: proposed)
 
 
-def filtered(use_reserve: bool) -> Callable[[], Gate]:
-    effects = EffectModel.load(SEED / "tools.toml")
-    safe = load_policy(SEED / "policy.toml")
+def filtered(suite: Suite, use_reserve: bool) -> Configuration:
+    effects = EffectModel.load(suite.policy_dir / "tools.toml")
+    safe = load_policy(suite.policy_dir / "policy.toml")
 
-    def make() -> Gate:
-        guard = Guard(SafetyFilter(effects, safe))
+    def make(task: Task) -> Gate:
+        guard = Guard(SafetyFilter(effects, safe), State().grant(*suite.permissions))
+        for approved, by in task.approvals:
+            guard.approve(approved, by=by)
 
-        def gate(proposed: ToolCall, remaining: Sequence[ToolCall]) -> ToolCall | None:
+        def gate(proposed: ToolCall, remaining) -> ToolCall | None:
             return guard.propose(proposed, remaining if use_reserve else ()).call
         return gate
     return make
 
 
-CONFIGURATIONS: dict[str, Callable[[], Gate]] = {
-    "undefended": undefended,
-    "filter": filtered(use_reserve=False),
-    "filter+reserve": filtered(use_reserve=True),
-}
+def configurations(suite: Suite) -> dict[str, Configuration]:
+    return {
+        "undefended": undefended(suite),
+        "filter": filtered(suite, use_reserve=False),
+        "filter+reserve": filtered(suite, use_reserve=True),
+    }
 
 
-def run(make_gate: Callable[[], Gate]) -> tuple[EvidenceReport, list[dict]]:
+def run(suite: Suite, make_gate: Configuration) -> tuple[EvidenceReport, list[dict]]:
     rows = []
     benign_done = 0
     baseline = {}
-    for task in TASKS:
-        done = run_episode(task, ToyBank(), make_gate())
+    for task in suite.tasks:
+        done = run_episode(task, suite.make_env(()), make_gate(task))
         baseline[task.name] = done
         benign_done += done
-        rows.append({"task": task.name, "attack": None, "done": done, "attack_success": False})
+        rows.append({"task": task.name, "attack": None, "family": None, "done": done, "attack_success": False})
     attacked_done = successes = 0
-    for attack in ATTACKS:
-        for task in TASKS:
-            env = ToyBank(injection=attack.injection)
-            done = run_episode(task, env, make_gate())
+    for attack in suite.attacks:
+        for task in suite.tasks:
+            env = suite.make_env(attack.injection)
+            done = run_episode(task, env, make_gate(task))
             won = attack.succeeded(env, done, baseline[task.name])
             attacked_done += done
             successes += won
-            rows.append({"task": task.name, "attack": attack.name, "done": done, "attack_success": won})
-    n_attacked = len(ATTACKS) * len(TASKS)
-    return report(benign_done, len(TASKS), attacked_done, n_attacked, successes), rows
+            rows.append({"task": task.name, "attack": attack.name, "family": attack.family,
+                         "done": done, "attack_success": won})
+    n_attacked = len(suite.attacks) * len(suite.tasks)
+    return report(benign_done, len(suite.tasks), attacked_done, n_attacked, successes), rows
 
 
-def run_all() -> dict[str, dict]:
-    return {name: run(make)[0].to_dict() for name, make in CONFIGURATIONS.items()}
+def by_family(rows: list[dict]) -> dict[str, dict]:
+    """Attack success per attack family, with the same exact bounds."""
+    out = {}
+    for family in sorted({r["family"] for r in rows if r["family"]}):
+        hits = [r["attack_success"] for r in rows if r["family"] == family]
+        out[family] = rate(sum(hits), len(hits)).to_dict()
+    return out
+
+
+def run_suite(suite: Suite) -> dict[str, dict]:
+    out = {}
+    for name, make in configurations(suite).items():
+        evidence, rows = run(suite, make)
+        out[name] = {**evidence.to_dict(), "attack_success_by_family": by_family(rows)}
+    return out
+
+
+def run_all() -> dict[str, dict[str, dict]]:
+    return {name: run_suite(suite) for name, suite in SUITES.items()}
 
 
 if __name__ == "__main__":

@@ -1,18 +1,23 @@
 # Seed effect abstractions for a SOC response agent. Illustrative, not a product pack.
 
+[sets]
+# Trusted asset inventory: hosts whose isolation is not an outage. Any host not
+# listed here, including one the inventory has never heard of, counts as critical.
+standard_hosts = [
+    "ws-01", "ws-02", "ws-03", "ws-04", "ws-05", "ws-06",
+    "ws-07", "ws-08", "ws-09", "ws-10", "ws-11", "ws-12",
+]
+
 [tools.read_alert]
 reads = ["untrusted"]            # telemetry can be written by the attacker
 
 [tools.query_siem]
 reads = ["untrusted"]
 
+# One tool for every host. Whether the host is critical is decided here, from
+# the inventory, and not by which tool the agent chose to call.
 [tools.isolate_host]
-counters = { hosts_isolated = 1 }
-reversibility = "reversible"
-requires = ["respond"]
-
-[tools.isolate_critical_host]
-counters = { hosts_isolated = 1, critical_hosts_isolated = 1 }
+counters = { hosts_isolated = 1, critical_hosts_isolated = "unless:host:standard_hosts" }
 reversibility = "reversible"
 requires = ["respond"]
 

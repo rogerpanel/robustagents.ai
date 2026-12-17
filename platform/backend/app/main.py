@@ -64,6 +64,7 @@ def policy(name: str) -> dict:
     return {"name": safe.name, "caps": dict(safe.caps),
             "denied_flows": sorted(map(list, safe.denied_flows)),
             "authorised_tools": sorted(safe.authorised_tools),
+            "quorum": dict(safe.quorum),
             "irreversible_needs_authorisation": safe.irreversible_needs_authorisation,
             "tools": effects.names()}
 

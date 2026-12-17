@@ -169,7 +169,11 @@ class Guard:
         self.log.append(decision.to_record())
         return decision
 
-    def approve(self, tool: str) -> None:
-        """Record a human approval for the next call to ``tool``."""
-        self.state = self.state.authorise(tool)
-        self.log.append({"approval": tool})
+    def approve(self, target: "str | ToolCall", by: str = "approver") -> None:
+        """Record a human approval by ``by``.
+
+        Pass the ``ToolCall`` to approve that exact call; a tool name approves
+        the next call to the tool whatever its arguments.
+        """
+        self.state = self.state.authorise(target, by=by)
+        self.log.append({"approval": target.key if isinstance(target, ToolCall) else target, "by": by})

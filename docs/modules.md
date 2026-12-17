@@ -11,14 +11,14 @@ nothing.
 
 | | Module | Where | Status | Implemented | Not implemented |
 |---|---|---|---|---|---|
-| M1 | Effect abstractions | `rap.effect_model` | seed | TOML spec format; counter bounds, output labels, sinks, reversibility, permissions; worst-case successor | Soundness checking of a spec against the real tool; argument-level flow tracking; the coarseness study |
-| M2 | Predictive safety filter | `rap.filter` | lite | Admit / modify / escalate / deny for monotone state; halting backup; reserve check; property test of invariance | Multi-step reachability; obligations and compensation; non-monotone state; substitution of an alternative call |
+| M1 | Effect abstractions | `rap.effect_model` | seed | TOML spec format; counter bounds, output labels, sinks, reversibility, permissions; worst-case successor; counter bounds that depend on an argument's membership in a trusted set, with unknown values counted against the cap | Soundness checking of a spec against the real tool; argument-level flow tracking; the coarseness study |
+| M2 | Predictive safety filter | `rap.filter` | lite | Admit / modify / escalate / deny for monotone state; halting backup; reserve check; approvals bound to an exact call; property test of invariance | Multi-step reachability; obligations and compensation; non-monotone state; substitution of an alternative call |
 | M3 | Liveness budget | `rap.liveness` | seed | The decomposition D_att = D_filter + D_envelope with exact bounds; reserve mechanism in M2 | Any a-priori bound on denial |
 | M4 | Detector-coupled filtering | `rap.detector_gate` | seed | Clearing a label spends a capped residual budget (union bound) | Valid miss-rate bounds under adaptive attack; drift control |
-| M5 | Policy compiler | `rap.compile` | lite | Caps, denied flows, approvals; clause names on violations; non-emptiness; unknown sections rejected | Natural-language policy input; regulatory trace matrix; solver-backed clauses |
-| M6 | FilterBreak | `filterbreak/` | seed | Toy environment, scripted obedient agent, three attacks, four-number campaign | Real benchmarks, LLM agents, filter-aware search / RL / human attackers, held-out families |
+| M5 | Policy compiler | `rap.compile` | lite | Caps, denied flows, approvals, approval quorums; clause names on violations; non-emptiness; unknown sections rejected | Natural-language policy input; regulatory trace matrix; solver-backed clauses |
+| M6 | FilterBreak | `filterbreak/` | seed | Two toy environments (payments, SOC response), scripted obedient agent, nine scripted attacks in three families (targeted, in-envelope, liveness), four-number campaign with attack success by family | Real benchmarks, LLM agents, filter-aware search / RL / human attackers, held-out families |
 | M7 | Banking and payments | `examples/policies/banking_seed` | seed | An illustrative policy and tool set | Rail-specific irreversibility, mandate consistency, a real pack |
-| M8 | SOC / IDPS response | `examples/policies/soc_seed` | seed | An illustrative policy and tool set | Estate simulator, response tasks, integration with RobustIDPS.ai |
+| M8 | SOC / IDPS response | `examples/policies/soc_seed` | seed | An illustrative policy and tool set: isolation caps with criticality taken from an asset inventory, a two-person rule for privileged accounts, a block-list cap; a toy estate and seven response tasks in `filterbreak/toy_soc.py` | A realistic estate simulator, response tasks drawn from real alert data, an LLM agent, release and expiry of isolations, integration with RobustIDPS.ai |
 | M9 | MCP / A2A gateway | — | planned | | Gateway middleware |
 | M10 | Physical AI (civil) | — | planned | | Bridge to the RobustUAVs.ai flight filter |
 | M11 | Evidence report | `rap.evidence` | seed | The four-number report with Clopper-Pearson intervals | A risk score |
@@ -34,3 +34,11 @@ nothing.
    to every sink of a call. This is safe and costs utility; the toy campaign
    shows the cost.
 4. **Counters only grow.** Refunds, expiry and time windows are not modelled.
+   Isolating the same host twice counts twice, and releasing a host does not
+   give the slot back.
+5. **Trusted sets are right.** An argument-dependent bound is only as good as
+   the inventory behind it. Unknown values count against the cap, so a stale
+   inventory costs utility before it costs safety; a host wrongly listed as
+   standard is a hole.
+6. **Approvals come from outside.** The filter counts distinct approver names
+   it is given. Authenticating those people is the caller's job.
