@@ -1,0 +1,9 @@
+# Caddy serves the static site with automatic HTTPS (Let's Encrypt).
+# Put this at /etc/caddy/Caddyfile on the server, then: sudo systemctl reload caddy
+
+robustagents.ai, www.robustagents.ai {
+	root * /var/www/robustagents
+	file_server
+	encode gzip
+	header /assets/* Cache-Control "public, max-age=604800"
+}
