@@ -48,13 +48,15 @@ def page(title: str, description: str, body: str, depth: int) -> str:
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{e(title)}</title>
 <meta name="description" content="{e(description)}">
-<link rel="icon" type="image/png" href="{up}assets/emblem.png">
+<link rel="icon" type="image/png" href="{up}assets/favicon.png">
+<link rel="apple-touch-icon" href="{up}assets/apple-touch-icon.png">
 <link rel="stylesheet" href="{up}assets/site.css">
 </head>
 <body>
 <header>
   <div class="wrap bar">
-    <a href="{up}index.html" aria-label="Home"><img src="{up}assets/logo.png" alt="Robustemix Lab"></a>
+    <a class="brand" href="{up}index.html" aria-label="RobustAgents.ai home"><img src="{up}assets/icon.png" alt="">
+      <span>RobustAgents<b>.ai</b></span></a>
     <nav>
       <a href="{up}index.html#how">How it works</a>
       <a href="{up}index.html#modules">Modules</a>
@@ -68,8 +70,8 @@ def page(title: str, description: str, body: str, depth: int) -> str:
 </main>
 <footer>
   <div class="wrap row">
-    <img src="{up}assets/logo.png" alt="Robustemix Lab">
-    <div>Robustemix Lab · Open core under Apache-2.0 · <a href="{REPO}">GitHub</a></div>
+    <div class="by"><span>A project of</span><img src="{up}assets/lab.png" alt="Robustemix Lab"></div>
+    <div>Open core under Apache-2.0 · <a href="{REPO}">GitHub</a></div>
   </div>
 </footer>
 </body>
@@ -90,11 +92,15 @@ def cover(reg: list[dict], c) -> str:
             f'<p>{e(c.MODULES[m["id"]]["tagline"])}</p></a>'
             for m in reg if m["group"] == key)
         groups.append(f'<h3 class="group">{e(name)}</h3><p class="group-sub">{e(blurb)}</p>'
-                      f'<div class="grid cols-3">{cards}</div>')
+                      f'<div class="mods">{cards}</div>')
+    counts = {s: sum(1 for m in reg if m["status"] == s) for s in STATUS}
+    facts = [(str(len(reg)), "research modules"), (str(len(c.GROUPS)), "groups"), ("4", "filter verdicts"),
+             (str(counts["lite"]), "modules with tested code"), ("0", "core dependencies"), ("Apache-2.0", "licence")]
+    tiles = "".join(f'<div class="tile"><b>{e(n)}</b><span>{e(t)}</span></div>' for n, t in facts)
     legend = "".join(f"<li>{badge(s)} {e(t)}</li>" for s, t in STATUS.items())
-    body = f"""  <div class="hero">
+    body = f"""  <div class="hero hero-home">
     <div class="wrap">
-      <div class="eyebrow">Robustemix Lab</div>
+      <img class="hero-logo" src="assets/logo.png" alt="RobustAgents.ai: safety-certified agentic AI" width="414" height="362">
       <h1>Predictive safety filters for LLM agents.</h1>
       <p class="lead">RobustAgents sits between an agent and its tools. It lets an action through only when
         the state that follows is still safe and a backup remains. Otherwise it changes the action, asks a
@@ -103,10 +109,11 @@ def cover(reg: list[dict], c) -> str:
         <a class="btn btn-primary" href="#modules">The twelve modules</a>
         <a class="btn btn-ghost" href="{REPO}">View on GitHub</a>
       </div>
+      <div class="tiles">{tiles}</div>
     </div>
   </div>
 
-  <section id="how">
+  <section id="how" class="center">
     <div class="wrap">
       <h2>How it works</h2>
       <p class="sub">An agent proposes an action. The filter checks it against the policy and the current
@@ -124,7 +131,7 @@ def cover(reg: list[dict], c) -> str:
     </div>
   </section>
 
-  <section id="modules">
+  <section id="modules" class="alt">
     <div class="wrap">
       <h2>The research programme</h2>
       <p class="sub">Twelve modules in four groups. Each page states the question, the design direction and
@@ -136,8 +143,8 @@ def cover(reg: list[dict], c) -> str:
     </div>
   </section>
 
-  <section id="open-source">
-    <div class="wrap">
+  <section id="open-source" class="center">
+    <div class="wrap narrow">
       <h2>Open source, Apache-2.0</h2>
       <p class="sub">The <code>rap</code> core has no dependencies and is free to use, inspect and build on.</p>
       <div class="install"><code><span class="c"># install the core</span><br>pip install -e ".[dev]"<br><br>

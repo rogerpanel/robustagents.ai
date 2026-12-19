@@ -85,3 +85,29 @@
   .note{margin-top:2em}
   .pager{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:2em;font-weight:600;font-size:.95rem}
   @media(max-width:640px){nav a:not(.nav-gh):nth-child(3){display:none}}
+
+  .brand{display:flex;align-items:center;gap:10px;color:var(--ink);font-weight:800;font-size:1.15rem;letter-spacing:-.01em}
+  .brand:hover{text-decoration:none}
+  .brand img{height:40px;width:40px}
+  .brand b{color:var(--gold-2)}
+  .hero-home{text-align:center;padding:56px 0 64px}
+  .hero-home .hero-logo{width:min(414px,78vw);height:auto;display:block;margin:0 auto 12px}
+  .hero-home h1{max-width:20ch;margin-left:auto;margin-right:auto}
+  .hero-home p.lead{margin-left:auto;margin-right:auto}
+  .hero-home .cta{justify-content:center}
+  .tiles{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin:48px auto 0;max-width:900px}
+  @media(max-width:820px){.tiles{grid-template-columns:repeat(3,1fr)}}
+  .tile{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 8px}
+  .tile b{display:block;color:var(--ink);font-size:1.25rem;line-height:1.3}
+  .tile span{color:var(--muted);font-size:.78rem}
+  section.center h2,section.center .sub,section.alt>.wrap>h2,section.alt>.wrap>.sub{text-align:center;margin-left:auto;margin-right:auto}
+  section.center .card,section.center .install{text-align:left}
+  section.alt{background:var(--panel)}
+  section.alt .card{background:#fff}
+  .legend{display:flex;flex-wrap:wrap;gap:6px 22px;justify-content:center}
+  .group,.group-sub{text-align:center}
+  .cols-3{justify-content:center}
+  .by{display:flex;align-items:center;gap:10px}
+  .by img{height:34px}
+  .mods{display:flex;flex-wrap:wrap;gap:18px;justify-content:center}
+  .mods .mod{flex:0 1 calc((100% - 36px)/3);min-width:260px}
