@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>M3 Liveness budget · RobustAgents</title>
+<meta name="description" content="A safe agent that does nothing useful has still been defeated.">
+<link rel="icon" type="image/png" href="../assets/emblem.png">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <a href="../index.html" aria-label="Home"><img src="../assets/logo.png" alt="Robustemix Lab"></a>
+    <nav>
+      <a href="../index.html#how">How it works</a>
+      <a href="../index.html#modules">Modules</a>
+      <a href="../index.html#open-source">Open source</a>
+      <a class="nav-gh" href="https://github.com/rogerpanel/robustagents.ai">GitHub</a>
+    </nav>
+  </div>
+</header>
+<main id="top">
+  <div class="hero hero-mod">
+    <div class="wrap">
+      <div class="eyebrow">Core theory · M3</div>
+      <h1>Liveness budget</h1>
+      <p class="lead">A safe agent that does nothing useful has still been defeated.</p>
+      <p class="status-line"><span class="badge badge-seed" title="Bookkeeping or an example exists; the research result does not.">seed</span> Bookkeeping or an example exists; the research result does not.</p>
+    </div>
+  </div>
+  <section><div class="wrap narrow">
+    <h2>The question</h2><p>A filter that guarantees only safety can be beaten without ever firing: persuade the agent to stall. Can the delay an attacker causes be bounded, and can denial be told apart from caution?</p>
+    <h2>Why it matters</h2><p>Denial is an attack in its own right. Operators need to know whether a task failed because the filter was strict, or because something inside the safe envelope was steering the agent nowhere.</p>
+    <h2>Design direction</h2><ul class="design"><li>Attach a notion of progress to the task, alongside the notion of safety.</li><li>Split denial into the part the filter causes and the part that happens inside the safe envelope.</li><li>Keep a reserve so that honest work is not starved by what came before it.</li><li>Raise an alarm when progress stalls beyond what honest operation explains.</li></ul>
+  </div></section>
+  <section><div class="wrap narrow">
+    <h2>In the open repository</h2>
+    <div class="grid cols-2">
+      <div class="card"><h3><span class="dot"></span>Today</h3><p>The decomposition of denial into a filter part and an envelope part, with exact bounds on the measured rates; the reserve mechanism in the filter.</p></div>
+      <div class="card"><h3><span class="dot dot-off"></span>Not built yet</h3><p>Any bound on denial that holds before the run, not only after it.</p></div>
+    </div>
+    <p class="where">Where: <a href="https://github.com/rogerpanel/robustagents.ai/blob/main/rap/liveness.py"><code>rap.liveness</code></a></p>
+    <div class="note">Experiments and results for this module will appear here once they are published.</div>
+    <p class="pager"><a href="m2.html">← M2 Predictive safety filter</a>
+      <a href="../index.html#modules">All modules</a>
+      <a href="m4.html">M4 Detector-coupled filtering →</a></p>
+  </div></section>
+</main>
+<footer>
+  <div class="wrap row">
+    <img src="../assets/logo.png" alt="Robustemix Lab">
+    <div>Robustemix Lab · Open core under Apache-2.0 · <a href="https://github.com/rogerpanel/robustagents.ai">GitHub</a></div>
+  </div>
+</footer>
+</body>
+</html>

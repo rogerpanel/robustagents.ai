@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>M4 Detector-coupled filtering · RobustAgents</title>
+<meta name="description" content="Detectors are useful and unreliable. What may a filter safely do with one?">
+<link rel="icon" type="image/png" href="../assets/emblem.png">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <a href="../index.html" aria-label="Home"><img src="../assets/logo.png" alt="Robustemix Lab"></a>
+    <nav>
+      <a href="../index.html#how">How it works</a>
+      <a href="../index.html#modules">Modules</a>
+      <a href="../index.html#open-source">Open source</a>
+      <a class="nav-gh" href="https://github.com/rogerpanel/robustagents.ai">GitHub</a>
+    </nav>
+  </div>
+</header>
+<main id="top">
+  <div class="hero hero-mod">
+    <div class="wrap">
+      <div class="eyebrow">Assurance · M4</div>
+      <h1>Detector-coupled filtering</h1>
+      <p class="lead">Detectors are useful and unreliable. What may a filter safely do with one?</p>
+      <p class="status-line"><span class="badge badge-seed" title="Bookkeeping or an example exists; the research result does not.">seed</span> Bookkeeping or an example exists; the research result does not.</p>
+    </div>
+  </div>
+  <section><div class="wrap narrow">
+    <h2>The question</h2><p>Injection detectors miss adaptive attacks and drift when the environment changes. This module does not build a better detector; it asks how much trust a filter can place in an imperfect one.</p>
+    <h2>Why it matters</h2><p>Turning a detector&#x27;s verdict straight into permission makes the detector the weakest link. Ignoring detectors entirely throws away usefulness.</p>
+    <h2>Design direction</h2><ul class="design"><li>Treat a detector&#x27;s clearance as spending from a small, capped budget rather than as proof.</li><li>Tighten the safe set where the detector is weak and relax it where it is strong.</li><li>Account for the budget across steps, so many small clearances cannot add up unseen.</li></ul>
+  </div></section>
+  <section><div class="wrap narrow">
+    <h2>In the open repository</h2>
+    <div class="grid cols-2">
+      <div class="card"><h3><span class="dot"></span>Today</h3><p>Clearing a label spends a capped residual budget, with a simple union-bound account.</p></div>
+      <div class="card"><h3><span class="dot dot-off"></span>Not built yet</h3><p>Miss-rate bounds that stay valid against an adaptive attacker; control of drift.</p></div>
+    </div>
+    <p class="where">Where: <a href="https://github.com/rogerpanel/robustagents.ai/blob/main/rap/detector_gate.py"><code>rap.detector_gate</code></a></p>
+    <div class="note">Experiments and results for this module will appear here once they are published.</div>
+    <p class="pager"><a href="m3.html">← M3 Liveness budget</a>
+      <a href="../index.html#modules">All modules</a>
+      <a href="m5.html">M5 Policy compiler →</a></p>
+  </div></section>
+</main>
+<footer>
+  <div class="wrap row">
+    <img src="../assets/logo.png" alt="Robustemix Lab">
+    <div>Robustemix Lab · Open core under Apache-2.0 · <a href="https://github.com/rogerpanel/robustagents.ai">GitHub</a></div>
+  </div>
+</footer>
+</body>
+</html>

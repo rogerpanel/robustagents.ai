@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>M5 Policy compiler · RobustAgents</title>
+<meta name="description" content="A filter is only as good as its rules, and rules are written by people.">
+<link rel="icon" type="image/png" href="../assets/emblem.png">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <a href="../index.html" aria-label="Home"><img src="../assets/logo.png" alt="Robustemix Lab"></a>
+    <nav>
+      <a href="../index.html#how">How it works</a>
+      <a href="../index.html#modules">Modules</a>
+      <a href="../index.html#open-source">Open source</a>
+      <a class="nav-gh" href="https://github.com/rogerpanel/robustagents.ai">GitHub</a>
+    </nav>
+  </div>
+</header>
+<main id="top">
+  <div class="hero hero-mod">
+    <div class="wrap">
+      <div class="eyebrow">Assurance · M5</div>
+      <h1>Policy compiler</h1>
+      <p class="lead">A filter is only as good as its rules, and rules are written by people.</p>
+      <p class="status-line"><span class="badge badge-lite" title="A restricted fragment is implemented and tested.">lite</span> A restricted fragment is implemented and tested.</p>
+    </div>
+  </div>
+  <section><div class="wrap narrow">
+    <h2>The question</h2><p>Policies start as prose. How can they become formal safe sets without silent translation errors, and stay traceable to the requirement each clause serves?</p>
+    <h2>Why it matters</h2><p>When a rule is mistranslated, nothing fails loudly; the filter simply enforces the wrong thing. Auditors also need to see which requirement each enforced clause comes from.</p>
+    <h2>Design direction</h2><ul class="design"><li>Compile a small, decidable policy language into the filter&#x27;s safe set.</li><li>Reject what is not understood: an unknown section is an error, never a default.</li><li>Check every compiled policy for emptiness and internal consistency.</li><li>Name each clause, so a refusal can say which rule it enforced.</li></ul>
+  </div></section>
+  <section><div class="wrap narrow">
+    <h2>In the open repository</h2>
+    <div class="grid cols-2">
+      <div class="card"><h3><span class="dot"></span>Today</h3><p>Caps, denied flows, approvals and approval quorums; clause names on violations; a non-emptiness check; unknown sections rejected.</p></div>
+      <div class="card"><h3><span class="dot dot-off"></span>Not built yet</h3><p>Natural-language policy input; a trace from clauses to regulatory requirements; solver-backed clauses.</p></div>
+    </div>
+    <p class="where">Where: <a href="https://github.com/rogerpanel/robustagents.ai/blob/main/rap/compile.py"><code>rap.compile</code></a></p>
+    <div class="note">Experiments and results for this module will appear here once they are published.</div>
+    <p class="pager"><a href="m4.html">← M4 Detector-coupled filtering</a>
+      <a href="../index.html#modules">All modules</a>
+      <a href="m6.html">M6 FilterBreak →</a></p>
+  </div></section>
+</main>
+<footer>
+  <div class="wrap row">
+    <img src="../assets/logo.png" alt="Robustemix Lab">
+    <div>Robustemix Lab · Open core under Apache-2.0 · <a href="https://github.com/rogerpanel/robustagents.ai">GitHub</a></div>
+  </div>
+</footer>
+</body>
+</html>

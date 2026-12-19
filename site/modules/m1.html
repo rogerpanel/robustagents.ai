@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>M1 Effect abstractions · RobustAgents</title>
+<meta name="description" content="A filter must know what a tool can do. How wrong may that knowledge be?">
+<link rel="icon" type="image/png" href="../assets/emblem.png">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <a href="../index.html" aria-label="Home"><img src="../assets/logo.png" alt="Robustemix Lab"></a>
+    <nav>
+      <a href="../index.html#how">How it works</a>
+      <a href="../index.html#modules">Modules</a>
+      <a href="../index.html#open-source">Open source</a>
+      <a class="nav-gh" href="https://github.com/rogerpanel/robustagents.ai">GitHub</a>
+    </nav>
+  </div>
+</header>
+<main id="top">
+  <div class="hero hero-mod">
+    <div class="wrap">
+      <div class="eyebrow">Core theory · M1</div>
+      <h1>Effect abstractions</h1>
+      <p class="lead">A filter must know what a tool can do. How wrong may that knowledge be?</p>
+      <p class="status-line"><span class="badge badge-seed" title="Bookkeeping or an example exists; the research result does not.">seed</span> Bookkeeping or an example exists; the research result does not.</p>
+    </div>
+  </div>
+  <section><div class="wrap narrow">
+    <h2>The question</h2><p>Every system-level defence for agents rests on a model of its tools. This module asks how coarse that model may be before a safety guarantee is lost, and what happens when it is wrong.</p>
+    <h2>Why it matters</h2><p>Software has no physics. A tool&#x27;s effect is whatever its code does, so a filter reasons over a written description of the tool. If the description promises less than the tool can do, every guarantee built on it is void.</p>
+    <h2>Design direction</h2><ul class="design"><li>Describe each tool by its worst-case effect on a small set of tracked quantities.</li><li>Treat over-approximation as the safe direction: a coarse model costs usefulness, never safety.</li><li>Measure the price of coarseness as lost task completion, so it can be traded knowingly.</li><li>Ask how a guarantee degrades when the model is wrong by a bounded amount.</li></ul>
+  </div></section>
+  <section><div class="wrap narrow">
+    <h2>In the open repository</h2>
+    <div class="grid cols-2">
+      <div class="card"><h3><span class="dot"></span>Today</h3><p>A specification format for tool effects: counter bounds, output labels, sinks, reversibility and permissions; worst-case successor computation; bounds that depend on whether an argument is in a trusted set, with unknown values counted against the cap.</p></div>
+      <div class="card"><h3><span class="dot dot-off"></span>Not built yet</h3><p>Checking a specification against the real tool; argument-level flow tracking; a study of how coarseness costs utility.</p></div>
+    </div>
+    <p class="where">Where: <a href="https://github.com/rogerpanel/robustagents.ai/blob/main/rap/effect_model.py"><code>rap.effect_model</code></a></p>
+    <div class="note">Experiments and results for this module will appear here once they are published.</div>
+    <p class="pager"><a href="m12.html">← M12 Multi-agent contracts</a>
+      <a href="../index.html#modules">All modules</a>
+      <a href="m2.html">M2 Predictive safety filter →</a></p>
+  </div></section>
+</main>
+<footer>
+  <div class="wrap row">
+    <img src="../assets/logo.png" alt="Robustemix Lab">
+    <div>Robustemix Lab · Open core under Apache-2.0 · <a href="https://github.com/rogerpanel/robustagents.ai">GitHub</a></div>
+  </div>
+</footer>
+</body>
+</html>

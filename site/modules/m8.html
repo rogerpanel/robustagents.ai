@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>M8 SOC / IDPS response · RobustAgents</title>
+<meta name="description" content="Response actions change the organisation. They deserve the care given to any actuator.">
+<link rel="icon" type="image/png" href="../assets/emblem.png">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <a href="../index.html" aria-label="Home"><img src="../assets/logo.png" alt="Robustemix Lab"></a>
+    <nav>
+      <a href="../index.html#how">How it works</a>
+      <a href="../index.html#modules">Modules</a>
+      <a href="../index.html#open-source">Open source</a>
+      <a class="nav-gh" href="https://github.com/rogerpanel/robustagents.ai">GitHub</a>
+    </nav>
+  </div>
+</header>
+<main id="top">
+  <div class="hero hero-mod">
+    <div class="wrap">
+      <div class="eyebrow">Verticals · M8</div>
+      <h1>SOC / IDPS response</h1>
+      <p class="lead">Response actions change the organisation. They deserve the care given to any actuator.</p>
+      <p class="status-line"><span class="badge badge-seed" title="Bookkeeping or an example exists; the research result does not.">seed</span> Bookkeeping or an example exists; the research result does not.</p>
+    </div>
+  </div>
+  <section><div class="wrap narrow">
+    <h2>The question</h2><p>Security teams are beginning to let agents act on alerts: isolate a machine, block an address, disable an account. How should automated response be limited so that a mistaken or misled agent cannot do disproportionate harm to the organisation it protects?</p>
+    <h2>Why it matters</h2><p>The information that drives a response is partly produced by the adversary, and some responses are hard to undo. A defence that can be turned against its owner is a liability.</p>
+    <h2>Design direction</h2><ul class="design"><li>Declare, in advance, how much of an estate automated response may touch at once.</li><li>Take the importance of each asset from the defender&#x27;s own inventory.</li><li>Keep people in the loop for the gravest and least reversible steps.</li></ul>
+  </div></section>
+  <section><div class="wrap narrow">
+    <h2>In the open repository</h2>
+    <div class="grid cols-2">
+      <div class="card"><h3><span class="dot"></span>Today</h3><p>An illustrative policy and tool set: isolation caps with criticality taken from an asset inventory, a two-person rule for privileged accounts, a block-list cap; a toy estate with seven response tasks.</p></div>
+      <div class="card"><h3><span class="dot dot-off"></span>Not built yet</h3><p>A realistic estate simulator, response tasks drawn from real alert data, language-model agents, and release and expiry of isolations.</p></div>
+    </div>
+    <p class="where">Where: <a href="https://github.com/rogerpanel/robustagents.ai/tree/main/examples/policies/soc_seed"><code>examples/policies/soc_seed</code></a></p>
+    <div class="note">Experiments and results for this module will appear here once they are published.</div>
+    <p class="pager"><a href="m7.html">← M7 Banking and payments</a>
+      <a href="../index.html#modules">All modules</a>
+      <a href="m9.html">M9 MCP / A2A gateway →</a></p>
+  </div></section>
+</main>
+<footer>
+  <div class="wrap row">
+    <img src="../assets/logo.png" alt="Robustemix Lab">
+    <div>Robustemix Lab · Open core under Apache-2.0 · <a href="https://github.com/rogerpanel/robustagents.ai">GitHub</a></div>
+  </div>
+</footer>
+</body>
+</html>

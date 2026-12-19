@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>M9 MCP / A2A gateway · RobustAgents</title>
+<meta name="description" content="Agents reach tools and each other through protocols. That is where a filter can stand.">
+<link rel="icon" type="image/png" href="../assets/emblem.png">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <a href="../index.html" aria-label="Home"><img src="../assets/logo.png" alt="Robustemix Lab"></a>
+    <nav>
+      <a href="../index.html#how">How it works</a>
+      <a href="../index.html#modules">Modules</a>
+      <a href="../index.html#open-source">Open source</a>
+      <a class="nav-gh" href="https://github.com/rogerpanel/robustagents.ai">GitHub</a>
+    </nav>
+  </div>
+</header>
+<main id="top">
+  <div class="hero hero-mod">
+    <div class="wrap">
+      <div class="eyebrow">Verticals · M9</div>
+      <h1>MCP / A2A gateway</h1>
+      <p class="lead">Agents reach tools and each other through protocols. That is where a filter can stand.</p>
+      <p class="status-line"><span class="badge badge-planned" title="Nothing in the repository yet.">planned</span> Nothing in the repository yet.</p>
+    </div>
+  </div>
+  <section><div class="wrap narrow">
+    <h2>The question</h2><p>Can a gateway enforce limits over sequences of calls that span several tool servers, where no single server can see the whole picture?</p>
+    <h2>Why it matters</h2><p>Today&#x27;s gateways allow or deny one call at a time. Harm that is assembled across servers, or carried in what a tool says about itself, passes straight through such checks.</p>
+    <h2>Design direction</h2><ul class="design"><li>Place the sequence-level filter at the protocol gateway.</li><li>Keep state across servers, so cross-server flows can be limited.</li><li>Treat what a tool declares about itself as untrusted, and notice when a tool changes.</li></ul>
+  </div></section>
+  <section><div class="wrap narrow">
+    <h2>In the open repository</h2>
+    <div class="grid cols-2">
+      <div class="card"><h3><span class="dot"></span>Today</h3><p>Nothing in the repository yet.</p></div>
+      <div class="card"><h3><span class="dot dot-off"></span>Not built yet</h3><p>Gateway middleware.</p></div>
+    </div>
+    <p class="where">Where: not in the repository yet</p>
+    <div class="note">Experiments and results for this module will appear here once they are published.</div>
+    <p class="pager"><a href="m8.html">← M8 SOC / IDPS response</a>
+      <a href="../index.html#modules">All modules</a>
+      <a href="m10.html">M10 Physical AI (civil) →</a></p>
+  </div></section>
+</main>
+<footer>
+  <div class="wrap row">
+    <img src="../assets/logo.png" alt="Robustemix Lab">
+    <div>Robustemix Lab · Open core under Apache-2.0 · <a href="https://github.com/rogerpanel/robustagents.ai">GitHub</a></div>
+  </div>
+</footer>
+</body>
+</html>

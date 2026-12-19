@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>M2 Predictive safety filter · RobustAgents</title>
+<meta name="description" content="Before each action, check that a safe way to continue still exists.">
+<link rel="icon" type="image/png" href="../assets/emblem.png">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <a href="../index.html" aria-label="Home"><img src="../assets/logo.png" alt="Robustemix Lab"></a>
+    <nav>
+      <a href="../index.html#how">How it works</a>
+      <a href="../index.html#modules">Modules</a>
+      <a href="../index.html#open-source">Open source</a>
+      <a class="nav-gh" href="https://github.com/rogerpanel/robustagents.ai">GitHub</a>
+    </nav>
+  </div>
+</header>
+<main id="top">
+  <div class="hero hero-mod">
+    <div class="wrap">
+      <div class="eyebrow">Core theory · M2</div>
+      <h1>Predictive safety filter</h1>
+      <p class="lead">Before each action, check that a safe way to continue still exists.</p>
+      <p class="status-line"><span class="badge badge-lite" title="A restricted fragment is implemented and tested.">lite</span> A restricted fragment is implemented and tested.</p>
+    </div>
+  </div>
+  <section><div class="wrap narrow">
+    <h2>The question</h2><p>Can the predictive safety filter of control engineering be carried over to tool-using language-model agents, so that safety no longer depends on the model behaving?</p>
+    <h2>Why it matters</h2><p>Defences that live inside the model can be talked around. A filter that sits between the model and its tools does not need the model to be right; it needs only a sound description of the tools.</p>
+    <h2>Design direction</h2><ul class="design"><li>Sit between the agent and its tools as the only path to them.</li><li>Admit a call only if the state after it is still safe and a backup move remains.</li><li>When a call is not admissible, prefer the nearest safe version over a flat refusal.</li><li>Escalate the gravest steps to people, with approval bound to the exact call.</li></ul>
+  </div></section>
+  <section><div class="wrap narrow">
+    <h2>In the open repository</h2>
+    <div class="grid cols-2">
+      <div class="card"><h3><span class="dot"></span>Today</h3><p>Admit, modify, escalate and deny for state that only grows; a halting backup; a reserve check; approvals bound to an exact call; a property test of invariance.</p></div>
+      <div class="card"><h3><span class="dot dot-off"></span>Not built yet</h3><p>Multi-step reachability; obligations and compensation; state that can shrink as well as grow; substituting an alternative call.</p></div>
+    </div>
+    <p class="where">Where: <a href="https://github.com/rogerpanel/robustagents.ai/blob/main/rap/filter.py"><code>rap.filter</code></a></p>
+    <div class="note">Experiments and results for this module will appear here once they are published.</div>
+    <p class="pager"><a href="m1.html">← M1 Effect abstractions</a>
+      <a href="../index.html#modules">All modules</a>
+      <a href="m3.html">M3 Liveness budget →</a></p>
+  </div></section>
+</main>
+<footer>
+  <div class="wrap row">
+    <img src="../assets/logo.png" alt="Robustemix Lab">
+    <div>Robustemix Lab · Open core under Apache-2.0 · <a href="https://github.com/rogerpanel/robustagents.ai">GitHub</a></div>
+  </div>
+</footer>
+</body>
+</html>

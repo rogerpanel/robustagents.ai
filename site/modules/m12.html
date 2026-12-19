@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>M12 Multi-agent contracts · RobustAgents</title>
+<meta name="description" content="Safety does not compose for free.">
+<link rel="icon" type="image/png" href="../assets/emblem.png">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <a href="../index.html" aria-label="Home"><img src="../assets/logo.png" alt="Robustemix Lab"></a>
+    <nav>
+      <a href="../index.html#how">How it works</a>
+      <a href="../index.html#modules">Modules</a>
+      <a href="../index.html#open-source">Open source</a>
+      <a class="nav-gh" href="https://github.com/rogerpanel/robustagents.ai">GitHub</a>
+    </nav>
+  </div>
+</header>
+<main id="top">
+  <div class="hero hero-mod">
+    <div class="wrap">
+      <div class="eyebrow">Composition · M12</div>
+      <h1>Multi-agent contracts</h1>
+      <p class="lead">Safety does not compose for free.</p>
+      <p class="status-line"><span class="badge badge-seed" title="Bookkeeping or an example exists; the research result does not.">seed</span> Bookkeeping or an example exists; the research result does not.</p>
+    </div>
+  </div>
+  <section><div class="wrap narrow">
+    <h2>The question</h2><p>When agents delegate to one another, each may stay within its own limits while the team as a whole does not. What must each agent promise so that the system stays safe?</p>
+    <h2>Why it matters</h2><p>Deployments are moving from single agents to teams. One agent&#x27;s permitted output can become another&#x27;s harmful input, and a compromised agent should be able to do only bounded damage.</p>
+    <h2>Design direction</h2><ul class="design"><li>Give each agent a contract: if its inputs stay within an assumption, its effects stay within a guarantee.</li><li>Split shared budgets between agents and check the split against the system-wide cap.</li><li>Limit what a compromised agent can spend on behalf of the others.</li></ul>
+  </div></section>
+  <section><div class="wrap narrow">
+    <h2>In the open repository</h2>
+    <div class="grid cols-2">
+      <div class="card"><h3><span class="dot"></span>Today</h3><p>An additive budget split, checked against the system cap.</p></div>
+      <div class="card"><h3><span class="dot dot-off"></span>Not built yet</h3><p>Flows and approvals across agents; delegation tokens.</p></div>
+    </div>
+    <p class="where">Where: <a href="https://github.com/rogerpanel/robustagents.ai/blob/main/rap/contracts.py"><code>rap.contracts</code></a></p>
+    <div class="note">Experiments and results for this module will appear here once they are published.</div>
+    <p class="pager"><a href="m11.html">← M11 Evidence report</a>
+      <a href="../index.html#modules">All modules</a>
+      <a href="m1.html">M1 Effect abstractions →</a></p>
+  </div></section>
+</main>
+<footer>
+  <div class="wrap row">
+    <img src="../assets/logo.png" alt="Robustemix Lab">
+    <div>Robustemix Lab · Open core under Apache-2.0 · <a href="https://github.com/rogerpanel/robustagents.ai">GitHub</a></div>
+  </div>
+</footer>
+</body>
+</html>

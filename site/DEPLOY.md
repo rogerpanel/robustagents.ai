@@ -3,8 +3,7 @@
 A static site. Cloudflare points the domain at the Hetzner server; Caddy serves
 the files over HTTPS. Nothing here serves the `rap` library or any private repo.
 
-Before you start: open `index.html` and replace `REPLACE_WITH_CONTACT_EMAIL`
-with a real address (not a personal one you want kept private).
+The pages are generated: edit `content.py`, run `python site/build.py`, commit.
 
 ## 1. Cloudflare DNS
 
@@ -42,7 +41,7 @@ The site lives in the public repo, so the server can pull it with no credentials
 sudo git clone https://github.com/rogerpanel/robustagents.ai /opt/robustagents.ai
 sudo git -C /opt/robustagents.ai checkout claude/kind-sagan-jrdnml   # until merged to main
 sudo mkdir -p /var/www/robustagents
-sudo cp -r /opt/robustagents.ai/site/assets /opt/robustagents.ai/site/index.html /var/www/robustagents/
+sudo cp -r /opt/robustagents.ai/site/assets /opt/robustagents.ai/site/modules /opt/robustagents.ai/site/index.html /var/www/robustagents/
 ```
 
 ## 5. Configure and start Caddy
@@ -58,7 +57,7 @@ Visit `https://robustagents.ai`. The certificate appears within a minute.
 
 ```bash
 sudo git -C /opt/robustagents.ai pull
-sudo cp -r /opt/robustagents.ai/site/assets /opt/robustagents.ai/site/index.html /var/www/robustagents/
+sudo cp -r /opt/robustagents.ai/site/assets /opt/robustagents.ai/site/modules /opt/robustagents.ai/site/index.html /var/www/robustagents/
 ```
 
 The web root (`/var/www/robustagents`) holds only these static files. The M8
