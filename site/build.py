@@ -56,7 +56,8 @@ def page(title: str, description: str, body: str, depth: int) -> str:
 <header>
   <div class="wrap bar">
     <a class="brand" href="{up}index.html" aria-label="RobustAgents.ai home"><img src="{up}assets/icon.png" alt="">
-      <span>RobustAgents<b>.ai</b></span></a>
+      <span class="brand-text"><span class="brand-name">RobustAgents<b>.ai</b></span>
+      <span class="brand-tag">Safety-Certified Agentic AI</span></span></a>
     <nav>
       <a href="{up}index.html#how">How it works</a>
       <a href="{up}index.html#modules">Modules</a>
@@ -100,7 +101,6 @@ def cover(reg: list[dict], c) -> str:
     legend = "".join(f"<li>{badge(s)} {e(t)}</li>" for s, t in STATUS.items())
     body = f"""  <div class="hero hero-home">
     <div class="wrap">
-      <img class="hero-logo" src="assets/logo.png" alt="RobustAgents.ai: safety-certified agentic AI" width="414" height="362">
       <h1>Predictive safety filters for LLM agents.</h1>
       <p class="lead">RobustAgents sits between an agent and its tools. It lets an action through only when
         the state that follows is still safe and a backup remains. Otherwise it changes the action, asks a

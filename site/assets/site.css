@@ -111,3 +111,9 @@
   .by img{height:34px}
   .mods{display:flex;flex-wrap:wrap;gap:18px;justify-content:center}
   .mods .mod{flex:0 1 calc((100% - 36px)/3);min-width:260px}
+  .brand img{height:52px;width:52px}
+  .brand-text{display:flex;flex-direction:column;line-height:1.15}
+  .brand-name{font-family:Georgia,"Times New Roman",serif;font-style:italic;font-weight:700;font-size:1.4rem;color:var(--ink)}
+  .brand-tag{font-family:Georgia,"Times New Roman",serif;font-style:italic;font-weight:400;font-size:.78rem;color:var(--muted);letter-spacing:.02em}
+  .hero-home{padding:72px 0 64px}
+  @media(max-width:640px){.brand img{height:40px;width:40px}.brand-name{font-size:1.1rem}.brand-tag{display:none}}
