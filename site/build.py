@@ -58,6 +58,8 @@ def page(title: str, description: str, body: str, depth: int) -> str:
     <a class="brand" href="{up}index.html" aria-label="RobustAgents.ai home"><img src="{up}assets/icon.png" alt="">
       <span class="brand-text"><span class="brand-name">RobustAgents<b>.ai</b></span>
       <span class="brand-tag">Safety-Certified Agentic AI</span></span></a>
+    <input type="checkbox" id="menu" class="menu-toggle" aria-label="Open menu">
+    <label for="menu" class="menu-btn" aria-hidden="true"><span></span><span></span><span></span></label>
     <nav>
       <a href="{up}index.html#how">How it works</a>
       <a href="{up}index.html#modules">Modules</a>
@@ -75,6 +77,7 @@ def page(title: str, description: str, body: str, depth: int) -> str:
     <div>Open core under Apache-2.0 · <a href="{REPO}">GitHub</a></div>
   </div>
 </footer>
+<script>document.querySelectorAll("nav a").forEach(function(a){{a.addEventListener("click",function(){{document.getElementById("menu").checked=false}})}})</script>
 </body>
 </html>
 """
