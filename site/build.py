@@ -44,10 +44,55 @@ def e(text: str) -> str:
     return html.escape(text, quote=True)
 
 
-def page(title: str, description: str, body: str, depth: int, scripts: tuple[str, ...] = (), listed: bool = True) -> str:
-    up = "../" * depth
+GENERATED: dict[str, str] = {}
+
+
+def asset(name: str, up: str) -> str:
+    """Address of an asset with a short content hash, so a browser never pairs a new page with an old file."""
+    data = GENERATED[name].encode("utf-8") if name in GENERATED else (HERE / "assets" / name).read_bytes()
+    return f"{up}assets/{name}?v={m8.sha256(data)[:10]}"
+
+
+# (page, label, sections shown while that page is open)
+EXPLORE = [("index.html", "Overview", ()),
+           ("demo.html", "Live demo", (("watch", "Watch attacks"), ("break", "Be the attacker"))),
+           ("results.html", "Results", (("worst-case", "Worst case"), ("models", "Real models"), ("replay", "Attacks that landed"),
+                                        ("explore", "Explore the data"), ("check", "Check it yourself"), ("limits", "Limits"))),
+           ("code.html", "Code", ()), ("progress.html", "Progress", ())]
+READERS = [("industry", "Industry recruiters"), ("postdoc", "Postdoc recruiters"), ("practitioners", "Practitioners")]
+TABS = [("index.html", "Overview"), ("demo.html", "Live demo"), ("results.html", "Results"), ("index.html#modules", "Modules"),
+        ("progress.html", "Progress"), ("audiences.html", "Who it’s for")]
+
+
+def sidebar(here: str, up: str) -> str:
+    def link(target: str, label: str, extra: str = "") -> str:
+        now = ' aria-current="page"' if target == here else ""
+        return f'<a href="{up}{target}"{now}><span>{e(label)}</span>{extra}</a>'
+    out = "<h2>Explore</h2>"
+    for target, label, sections in EXPLORE:
+        out += link(target, label)
+        if target == here and sections:
+            out += '<div class="side-sub">' + "".join(f'<a href="#{i}">{e(t)}</a>' for i, t in sections) + "</div>"
+    out += "<h2>Who it’s for</h2>" + "".join(link(f"audiences.html#{i}", t) for i, t in READERS)
+    reg, c = registry(), content()
+    for key, (name, _) in c.GROUPS.items():
+        out += f"<h2>{e(name)}</h2>" + "".join(
+            link(f'modules/{m["id"].lower()}.html', f'{m["id"]} {m["name"]}', f'<small>{e(m["status"])}</small>') for m in reg if m["group"] == key)
+    return out
+
+
+def tabs(here: str, up: str) -> str:
+    on = "index.html#modules" if here.startswith("modules/") else "results.html" if here == "code.html" else here
+    return "".join(f'<a href="{up}{t}"{" class=\"on\"" if t == on else ""}>{e(label)}</a>' for t, label in TABS)
+
+
+def page(title: str, description: str, body: str, here: str, scripts: tuple[str, ...] = (), listed: bool = True) -> str:
+    up = "../" * here.count("/")
     robots = "" if listed else '<meta name="robots" content="noindex">\n'
-    tail = "".join(f'<script src="{up}assets/{x}"></script>\n' for x in ("site.js",) + scripts)
+    tail = "".join(f'<script src="{asset(x, up)}"></script>\n' for x in ("site.js",) + scripts)
+    brand = f'''<a class="brand" href="{up}index.html" aria-label="RobustAgents.ai home"><img src="{asset("icon.png", up)}" alt="">
+      <span class="brand-text"><span class="brand-name">RobustAgents<b>.ai</b></span>
+      <span class="brand-tag">Safety-Certified Agentic AI</span></span></a>'''
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -56,37 +101,37 @@ def page(title: str, description: str, body: str, depth: int, scripts: tuple[str
 <title>{e(title)}</title>
 <meta name="description" content="{e(description)}">
 <meta name="theme-color" content="#12284c">
-{robots}<link rel="icon" type="image/png" href="{up}assets/favicon.png">
-<link rel="apple-touch-icon" href="{up}assets/apple-touch-icon.png">
-<link rel="stylesheet" href="{up}assets/site.css">
+{robots}<link rel="icon" type="image/png" href="{asset("favicon.png", up)}">
+<link rel="apple-touch-icon" href="{asset("apple-touch-icon.png", up)}">
+<link rel="stylesheet" href="{asset("site.css", up)}">
 </head>
 <body>
+<a class="skip" href="#top">Skip to the content</a>
+<input type="checkbox" id="menu" class="menu-toggle" aria-label="Open the menu">
+<label for="menu" class="shade" aria-hidden="true"></label>
+<aside class="side">
+    {brand}
+  <nav aria-label="All pages">{sidebar(here, up)}</nav>
+  <div class="side-foot"><a href="{REPO}">GitHub</a> · Apache-2.0</div>
+</aside>
+<div class="page">
 <header>
-  <div class="wrap bar">
-    <a class="brand" href="{up}index.html" aria-label="RobustAgents.ai home"><img src="{up}assets/icon.png" alt="">
-      <span class="brand-text"><span class="brand-name">RobustAgents<b>.ai</b></span>
-      <span class="brand-tag">Safety-Certified Agentic AI</span></span></a>
-    <input type="checkbox" id="menu" class="menu-toggle" aria-label="Open menu">
-    <label for="menu" class="menu-btn" aria-hidden="true"><span></span><span></span><span></span></label>
-    <nav>
-      <a href="{up}demo.html">Live demo</a>
-      <a href="{up}results.html">Results</a>
-      <a href="{up}index.html#modules">Modules</a>
-      <a href="{up}progress.html">Progress</a>
-      <a href="{up}audiences.html">Who it’s for</a>
-      <a class="nav-gh" href="{REPO}">GitHub</a>
-    </nav>
+  <div class="bar">
+    {brand}
+    <nav class="tabs" aria-label="Main">{tabs(here, up)}</nav>
+    <span class="menu-btn" aria-hidden="true"><span></span><span></span><span></span></span>
   </div>
 </header>
-<main id="top">
+<main id="top" tabindex="-1">
 {body}
 </main>
 <footer>
   <div class="wrap row">
-    <div class="by"><span>A project of</span><img src="{up}assets/lab.png" alt="Robustemix Lab"></div>
-    <div>Open core under Apache-2.0 · <a href="{REPO}">GitHub</a></div>
+    <div class="by"><span>A project of</span><a href="https://robustemixlab.org"><img src="{asset("lab.png", up)}" alt="Robustemix Lab"></a></div>
+    <div>Open core under Apache-2.0 · <a href="{REPO}">GitHub</a> · <a href="mailto:contact@robustemixlab.org">Contact</a></div>
   </div>
 </footer>
+</div>
 {tail}</body>
 </html>
 """
@@ -115,7 +160,7 @@ def legend() -> str:
 
 def cover(reg: list[dict], c) -> str:
     h = m8.headline()
-    body = f"""  <div class="hero hero-split"><div class="wrap split">
+    body = f"""  <div class="hero hero-split"><div class="wrap">
     <div>
       <h1>Predictive safety filters for LLM agents.</h1>
       <p class="lead">An AI agent acts on what it reads, and attackers write some of it. RobustAgents checks where each
@@ -171,16 +216,16 @@ def cover(reg: list[dict], c) -> str:
     {modules(reg, c)}
   </div></section>
 
-  <section id="open-source"><div class="wrap split">
-    <div><h2>Open source, Apache-2.0</h2>
-      <p>The <code>rap</code> core has no dependencies and is free to use, inspect and build on.</p>
-      <p><a class="more" href="{REPO}">View on GitHub →</a></p></div>
+  <section id="open-source"><div class="wrap">
+    <h2>Open source, Apache-2.0</h2>
+    <p class="sub">The <code>rap</code> core has no dependencies and is free to use, inspect and build on.</p>
     <div class="install"><code><span class="c"># install the core</span><br>pip install -e ".[dev]"<br><br>
       <span class="c"># run the toy campaigns</span><br>python -m filterbreak.campaign</code></div>
+    <p class="mid"><a class="more" href="{REPO}">View on GitHub →</a></p>
   </div></section>"""
     return page("RobustAgents: predictive safety filters for LLM agents",
                 "An open-source safety filter for LLM agents that you can attack in your browser, and the twelve-module "
-                "research programme around it. By Robustemix Lab.", body, 0, ("respfilter.js", "demo-data.js", "demo.js"))
+                "research programme around it. By Robustemix Lab.", body, "index.html", ("respfilter.js", "demo-data.js", "demo.js"))
 
 
 def audiences(reg: list[dict]) -> str:
@@ -229,10 +274,10 @@ def audiences(reg: list[dict]) -> str:
     </ul>
   </div></section>
 
-  <section class="tint"><div class="wrap narrow"><h2>Talk to us</h2>
-    <p>For roles, collaboration or a pilot, write to <a href="mailto:contact@robustemixlab.org">contact@robustemixlab.org</a>. The lab’s other
+  <section class="tint"><div class="wrap narrow"><h2 class="mid">Talk to us</h2>
+    <p class="mid">For roles, collaboration or a pilot, write to <a href="mailto:contact@robustemixlab.org">contact@robustemixlab.org</a>. The lab’s other
       platforms are at <a href="https://robustemixlab.org">robustemixlab.org</a>.</p></div></section>"""
-    return page("Who it’s for · RobustAgents", "What RobustAgents offers industry recruiters, postdoc recruiters and practitioners.", body, 0, listed=False)
+    return page("Who it’s for · RobustAgents", "What RobustAgents offers industry recruiters, postdoc recruiters and practitioners.", body, "audiences.html", listed=False)
 
 
 def progress(reg: list[dict]) -> str:
@@ -246,10 +291,10 @@ def progress(reg: list[dict]) -> str:
       <p class="lead">Twelve modules, and what each one can back up today. The labels are read from the repository when this
         page is built.</p></div></div>
   <section><div class="wrap"><h2>The board</h2><div class="board">{board}</div></div></section>
-  <section class="tint"><div class="wrap narrow"><h2>Track record</h2><ol class="timeline">{items}</ol></div></section>
+  <section class="tint"><div class="wrap narrow"><h2 class="mid">Track record</h2><ol class="timeline">{items}</ol></div></section>
   <section><div class="wrap"><h2>What comes next</h2><p class="sub">Intentions, not promises. A module moves on the board when its evidence is public.</p>
     <dl class="verdicts">{plan}</dl></div></section>"""
-    return page("Progress · RobustAgents", "The state of each RobustAgents module, what has been released, and what comes next.", body, 0)
+    return page("Progress · RobustAgents", "The state of each RobustAgents module, what has been released, and what comes next.", body, "progress.html")
 
 
 def module_page(m: dict, reg: list[dict], c) -> str:
@@ -292,21 +337,22 @@ def module_page(m: dict, reg: list[dict], c) -> str:
       <a href="../index.html#modules">All modules</a>
       <a href="{next_["id"].lower()}.html">{e(next_["id"])} {e(next_["name"])} →</a></p>
   </div></section>"""
-    return page(f'{m["id"]} {m["name"]} · RobustAgents', d["tagline"], body, 1)
+    return page(f'{m["id"]} {m["name"]} · RobustAgents', d["tagline"], body, f'modules/{m["id"].lower()}.html')
 
 
 def build() -> dict[str, str]:
     reg, c = registry(), content()
+    GENERATED.update({"demo-data.js": m8.demo_data(), "episodes.js": m8.episode_data()})
     # listed=False keeps a page out of search engines; anyone with the link can still read it. See DEPLOY.md.
     package_hash = m8.sha256((HERE / m8.ZIP).read_bytes()) if (HERE / m8.ZIP).exists() else "run site/build.py"
     out = {"index.html": cover(reg, c), "audiences.html": audiences(reg), "progress.html": progress(reg),
            "results.html": page("Results: SOC response filter · RobustAgents", "What a safety filter does for AI agents that answer security alerts: "
                                 "three models, a fully hijacked agent, exact intervals, and the raw data.",
-                                m8.results_body().replace("{ZIPHASH}", package_hash), 0, ("respfilter.js", "episodes.js", "explorer.js"), listed=False),
+                                m8.results_body().replace("{ZIPHASH}", package_hash), "results.html", ("respfilter.js", "episodes.js", "explorer.js"), listed=False),
            "demo.html": page("Live demo: attack the filter · RobustAgents", "Take control of an AI security agent in a simulated company and try to get past the filter.",
-                             m8.demo_body(), 0, ("respfilter.js", "demo-data.js", "demo.js"), listed=False),
-           "code.html": page("Code: SOC response filter · RobustAgents", "The filter, the simulator and the attacks, readable in the browser.", m8.code_body(), 0, listed=False),
-           "assets/demo-data.js": m8.demo_data(), "assets/episodes.js": m8.episode_data()}
+                             m8.demo_body(), "demo.html", ("respfilter.js", "demo-data.js", "demo.js"), listed=False),
+           "code.html": page("Code: SOC response filter · RobustAgents", "The filter, the simulator and the attacks, readable in the browser.", m8.code_body(), "code.html", listed=False),
+           **{f"assets/{n}": t for n, t in GENERATED.items()}}
     for m in reg:
         out[f'modules/{m["id"].lower()}.html'] = module_page(m, reg, c)
     return out

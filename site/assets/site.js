@@ -1,6 +1,10 @@
-document.querySelectorAll("header nav a").forEach(function (a) {
-  a.addEventListener("click", function () { document.getElementById("menu").checked = false; });
-});
+(function () {
+  var menu = document.getElementById("menu");
+  document.querySelectorAll(".side a").forEach(function (a) { a.addEventListener("click", function () { menu.checked = false; }); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") menu.checked = false; });
+  var now = document.querySelector(".side [aria-current]"), nav = document.querySelector(".side nav");
+  if (now && now.offsetTop > nav.clientHeight) nav.scrollTop = now.offsetTop - nav.clientHeight / 2;
+})();
 /* One tooltip for every chart mark that carries data-tip; works with a mouse, a tap or the keyboard. */
 (function () {
   var tip = document.createElement("div"), at = null;

@@ -79,6 +79,7 @@ def test_every_internal_link_and_anchor_exists():
             if re.match(r"https?:|mailto:|data:", link):
                 continue
             path, _, anchor = link.partition("#")
+            path = path.partition("?")[0]
             target = ((ROOT / "site" / name).parent / path).resolve() if path else (ROOT / "site" / name)
             assert target.exists(), f"{name} -> {link}"
             if anchor:
@@ -96,3 +97,14 @@ def test_the_practitioner_example_prints_what_the_page_says():
     done = subprocess.run([sys.executable, "-c", site_build.text.SNIPPET], capture_output=True, text=True,
                           cwd=ROOT / "research" / "soc-response", env={"PYTHONPATH": f".{os.pathsep}{ROOT}"})
     assert done.stdout.strip() == site_build.text.SNIPPET_OUT, done.stderr
+
+
+def test_every_asset_link_carries_the_hash_of_the_file_it_loads():
+    """Without this a returning visitor can see a new page with an old stylesheet."""
+    for name, text in site_build.build().items():
+        if name.endswith(".html"):
+            links = re.findall(r'(?:href|src)="(?:\.\./)*assets/([^"]+)"', text)
+            assert links, name
+            for link in links:
+                file, _, version = link.partition("?v=")
+                assert version == m8.sha256((ROOT / "site" / "assets" / file).read_bytes())[:10], f"{name}: {link}"
