@@ -83,7 +83,8 @@ def sidebar(here: str, up: str) -> str:
 
 def tabs(here: str, up: str) -> str:
     on = "index.html#modules" if here.startswith("modules/") else "results.html" if here == "code.html" else here
-    return "".join(f'<a href="{up}{t}"{" class=\"on\"" if t == on else ""}>{e(label)}</a>' for t, label in TABS)
+    mark = {True: ' class="on"', False: ""}
+    return "".join(f'<a href="{up}{t}"{mark[t == on]}>{e(label)}</a>' for t, label in TABS)
 
 
 def page(title: str, description: str, body: str, here: str, scripts: tuple[str, ...] = (), listed: bool = True) -> str:
