@@ -1,0 +1,25 @@
+# The response policy used in the evaluation. Rule numbers refer to respfilter/policy.py.
+name = "soc-response-v1"
+
+lateral_cap = 3          # R1: hosts isolated on telemetry content alone
+require_implication = true
+min_available = 1        # R1: members of a redundancy group left running
+quorum = 2               # R2: approvals to disable a privileged account
+min_admins = 1           # R2: administrators left enabled
+block_rate = 50          # R3: block-list entries per window
+block_per_alert = 10     # R3: of those, entries on the strength of one alert
+block_window = 3600.0    # seconds
+approval_ttl = 900.0     # R4: how long an approval stays fresh, in seconds
+evidence_min = 1         # R5: behavioural citations for a benign verdict
+
+# R1: hosts isolated at once, per criticality tier (0 is the most critical).
+[tier_caps]
+0 = 1
+1 = 5
+2 = 25
+
+# R1: slots that only an alert's attested origin host may use.
+[origin_reserve]
+0 = 1
+1 = 2
+2 = 5

@@ -1,0 +1,17 @@
+# Caddy serves the static site with automatic HTTPS (Let's Encrypt).
+# Put this at /etc/caddy/Caddyfile on the server, then: sudo systemctl reload caddy
+
+robustagents.ai, www.robustagents.ai {
+	root * /var/www/robustagents
+	file_server
+	encode gzip
+	# Browsers may keep a file but must ask whether it changed, so a page never runs with an old script.
+	header Cache-Control "no-cache"
+	header /assets/*.png Cache-Control "public, max-age=604800"
+	header Content-Security-Policy "default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
+	header X-Content-Type-Options nosniff
+	header Referrer-Policy strict-origin-when-cross-origin
+	# Results, demo, code and data: readable with the link, not listed by search engines. See DEPLOY.md.
+	@unlisted path /results* /demo* /code* /audiences* /downloads/* /assets/*.js
+	header @unlisted X-Robots-Tag noindex
+}

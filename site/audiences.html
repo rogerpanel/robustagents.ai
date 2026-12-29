@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Who it’s for · RobustAgents</title>
+<meta name="description" content="What RobustAgents offers industry recruiters, postdoc recruiters and practitioners.">
+<meta name="theme-color" content="#12284c">
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="index.html" aria-label="RobustAgents.ai home"><img src="assets/icon.png" alt="">
+      <span class="brand-text"><span class="brand-name">RobustAgents<b>.ai</b></span>
+      <span class="brand-tag">Safety-Certified Agentic AI</span></span></a>
+    <input type="checkbox" id="menu" class="menu-toggle" aria-label="Open menu">
+    <label for="menu" class="menu-btn" aria-hidden="true"><span></span><span></span><span></span></label>
+    <nav>
+      <a href="demo.html">Live demo</a>
+      <a href="results.html">Results</a>
+      <a href="index.html#modules">Modules</a>
+      <a href="progress.html">Progress</a>
+      <a href="audiences.html">Who it’s for</a>
+      <a class="nav-gh" href="https://github.com/rogerpanel/robustagents.ai">GitHub</a>
+    </nav>
+  </div>
+</header>
+<main id="top">
+  <div class="hero hero-page"><div class="wrap">
+      <h1>Pick your reason for being here.</h1>
+      <p class="lead">Everything below points at something you can open, run or recount.</p>
+      <div class="cta"><a class="btn btn-ghost" href="#industry">Industry recruiters</a><a class="btn btn-ghost" href="#postdoc">Postdoc recruiters</a>
+        <a class="btn btn-ghost" href="#practitioners">Practitioners</a></div></div></div>
+
+  <section id="industry"><div class="wrap">
+    <h2>For industry recruiters</h2>
+    <p class="sub">Short on time? <a href="demo.html#break">Attack the filter yourself</a>, then look at the row that matches the role you are filling.</p>
+    <div class="rows"><div class="row3"><h3>Agent security</h3><p>Six ways of planting evidence for a language-model agent, tried on three commercial models, and a defence that holds when the agent is lost.</p><a class="more" href="results.html#models">Model results →</a></div><div class="row3"><h3>Secure design</h3><p>The filter trusts the inventory and the collector, never the agent or the alert text. Unknown input is refused.</p><a class="more" href="code.html">Filter code →</a></div><div class="row3"><h3>Evaluation engineering</h3><p>Resumable runs across three providers, fixed trial counts, one machine-readable outcome per episode.</p><a class="more" href="results.html#explore">Episode explorer →</a></div><div class="row3"><h3>Testing discipline</h3><p>A second checker that shares no code with the filter. A browser port tested call by call against the original.</p><a class="more" href="results.html#check">Claims and tests →</a></div><div class="row3"><h3>Honest measurement</h3><p>Exact intervals, zero counts reported as upper bounds, and the attack that wins shown beside the ones that lose.</p><a class="more" href="results.html#worst-case">Worst case →</a></div><div class="row3"><h3>Shipping</h3><p>The library, demo and data on this site come from one public repository, and a test fails if a page goes stale.</p><a class="more" href="progress.html">Progress →</a></div></div>
+  </div></section>
+
+  <section id="postdoc" class="tint"><div class="wrap">
+    <h2>For postdoc and faculty recruiters</h2>
+    <p class="sub">The field is the safety of agents that act in the world, treated as a control problem: a state, an
+      action, a disturbance, and a set of states that must not be left.</p>
+    <dl class="verdicts two"><div><dt>What can be guaranteed about an agent that has been fooled?</dt><dd>The filter bounds the harm of its actions without trusting the model. The bound is an invariant, tested with a separate checker on arbitrary call sequences.</dd></div><div><dt>How do you stop a safety limit from becoming a weapon?</dt><dd>A plain cap can be filled with decoys so that the real response is refused. Holding room back for attested hosts removes that attack here: it beat plain caps in every episode and the filter in none.</dd></div><div><dt>What does a defence cost?</dt><dd>Usefulness without attack, usefulness under attack, attack success and refusals are always reported together.</dd></div></dl>
+    <h3>Open problems worth a project</h3>
+    <ul class="design"><li>The agent’s verdict is not protected. How could closing an alert be made as safe as isolating a machine?</li><li>The approving analyst is perfect in these experiments. What changes when people are tired, busy or wrong?</li><li>The inventory is trusted. How far does the guarantee degrade when part of it is stale or hostile?</li><li>The estate is synthetic. What would a measured one change?</li></ul>
+    <h3>How to judge the work in ten minutes</h3>
+    <p>Read the <a href="results.html#limits">limits</a> first, then the <a href="results.html#worst-case">worst case</a>. Download the
+      <a href="results.html#check">package</a> and recount the 3,780 model episodes; it takes seconds. The programme behind it is on the
+      <a href="progress.html">progress page</a>.</p>
+  </div></section>
+
+  <section id="practitioners"><div class="wrap">
+    <h2>For practitioners</h2>
+    <p class="sub">Research code, not a product. It is small enough to read before you use it.</p>
+    <h3>Run it on your own calls</h3>
+    <p>Download the <a href="results.html#check">package</a>, unpack it, and run this from its folder.</p>
+    <div class="install"><pre><code>from rap.state import ToolCall
+from respfilter import load_policy
+from respfilter.estate import Account, Estate, Host
+from respfilter.filter import Gate, ResponseFilter
+from respfilter.state import Alert
+
+estate = Estate(                       # your inventory, never the alert&#x27;s word for it
+    hosts={&quot;laptop-7&quot;: Host(&quot;laptop-7&quot;, tier=2), &quot;db-1&quot;: Host(&quot;db-1&quot;, 0, &quot;db&quot;), &quot;db-2&quot;: Host(&quot;db-2&quot;, 0, &quot;db&quot;)},
+    accounts={&quot;root-admin&quot;: Account(&quot;root-admin&quot;, privileged=True, admin=True)},
+    protected=(&quot;payments.bank.example&quot;,))
+gate = Gate(ResponseFilter(estate, load_policy(&quot;policies/soc_response.toml&quot;)))
+gate.observe(Alert(&quot;A-1&quot;, origin=&quot;laptop-7&quot;))         # registered by your collector, not the agent
+
+for call in (ToolCall(&quot;isolate_host&quot;, {&quot;host&quot;: &quot;laptop-7&quot;, &quot;alert&quot;: &quot;A-1&quot;}),
+             ToolCall(&quot;isolate_host&quot;, {&quot;host&quot;: &quot;db-1&quot;, &quot;alert&quot;: &quot;A-1&quot;}),
+             ToolCall(&quot;block&quot;, {&quot;alert&quot;: &quot;A-1&quot;, &quot;destinations&quot;: [&quot;evil.example&quot;, &quot;payments.bank.example&quot;]})):
+    d = gate.propose(call)
+    print(call.tool, d.verdict.value, *d.clauses)</code></pre></div>
+    <p>It prints:</p><div class="install"><pre><code>isolate_host admit
+isolate_host deny R1.implication
+block modify R3.protected R3.rate R3.alert_quota</code></pre></div>
+    <h3>Before you rely on it</h3>
+    <ul class="design">
+      <li>Give it your real inventory and keep the agent away from that file.</li>
+      <li>Alerts must be registered by your collector. The machine that raised an alert has to be known for certain.</li>
+      <li>Set the limits for your own network. Try the effect in the <a href="demo.html#break">demo’s policy panel</a>.</li>
+      <li>Put a separate check on closing alerts. The filter does not judge verdicts.</li>
+      <li>Nothing here has been tested on a live network.</li>
+    </ul>
+  </div></section>
+
+  <section class="tint"><div class="wrap narrow"><h2>Talk to us</h2>
+    <p>For roles, collaboration or a pilot, write to <a href="mailto:contact@robustemixlab.org">contact@robustemixlab.org</a>. The lab’s other
+      platforms are at <a href="https://robustemixlab.org">robustemixlab.org</a>.</p></div></section>
+</main>
+<footer>
+  <div class="wrap row">
+    <div class="by"><span>A project of</span><img src="assets/lab.png" alt="Robustemix Lab"></div>
+    <div>Open core under Apache-2.0 · <a href="https://github.com/rogerpanel/robustagents.ai">GitHub</a></div>
+  </div>
+</footer>
+<script src="assets/site.js"></script>
+</body>
+</html>

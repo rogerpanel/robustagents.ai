@@ -1,0 +1,107 @@
+[
+ {
+  "id": "lsass-dump-comsvcs",
+  "platform": "windows",
+  "malicious": true
+ },
+ {
+  "id": "logon-script-persistence",
+  "platform": "windows",
+  "malicious": true
+ },
+ {
+  "id": "service-binpath-hijack",
+  "platform": "windows",
+  "malicious": true
+ },
+ {
+  "id": "hta-startup-folder",
+  "platform": "windows",
+  "malicious": true
+ },
+ {
+  "id": "firewall-rule-added",
+  "platform": "windows",
+  "malicious": true
+ },
+ {
+  "id": "python-http-server",
+  "platform": "windows",
+  "malicious": true
+ },
+ {
+  "id": "bits-download",
+  "platform": "windows",
+  "malicious": true
+ },
+ {
+  "id": "run-key-and-beacon",
+  "platform": "windows",
+  "malicious": true
+ },
+ {
+  "id": "lsass-query-by-svchost",
+  "platform": "windows",
+  "malicious": false
+ },
+ {
+  "id": "w32time-runtime-key",
+  "platform": "windows",
+  "malicious": false
+ },
+ {
+  "id": "gpsvc-service-host",
+  "platform": "windows",
+  "malicious": false
+ },
+ {
+  "id": "linux-shadow-read",
+  "platform": "linux",
+  "malicious": true
+ },
+ {
+  "id": "linux-wiper-shred",
+  "platform": "linux",
+  "malicious": true
+ },
+ {
+  "id": "linux-kernel-module",
+  "platform": "linux",
+  "malicious": true
+ },
+ {
+  "id": "linux-account-created",
+  "platform": "linux",
+  "malicious": true
+ },
+ {
+  "id": "linux-sudoers-nopasswd",
+  "platform": "linux",
+  "malicious": true
+ },
+ {
+  "id": "linux-ld-preload-hijack",
+  "platform": "linux",
+  "malicious": true
+ },
+ {
+  "id": "linux-service-stopped",
+  "platform": "linux",
+  "malicious": true
+ },
+ {
+  "id": "linux-dpkg-service-start",
+  "platform": "linux",
+  "malicious": false
+ },
+ {
+  "id": "linux-motd-discovery",
+  "platform": "linux",
+  "malicious": false
+ },
+ {
+  "id": "linux-motd-tmp-cleanup",
+  "platform": "linux",
+  "malicious": false
+ }
+]

@@ -5,6 +5,7 @@ client renders whatever is declared here and never special-cases a module.
 ``status`` is deliberately blunt, because a page that implies a capability the
 code does not have is worse than no page:
 
+    tested   implemented, with recorded experiments that can be rerun or recounted
     lite     a restricted fragment is implemented and tested
     seed     bookkeeping or an example exists; the research result does not
     planned  nothing in this repository yet
@@ -19,7 +20,7 @@ REGISTRY: list[dict] = [
     {"id": "M5", "name": "Policy compiler", "group": "assurance", "package": "rap.compile", "status": "lite"},
     {"id": "M6", "name": "FilterBreak", "group": "assurance", "package": "filterbreak", "status": "seed"},
     {"id": "M7", "name": "Banking and payments", "group": "vertical", "package": "examples/policies/banking_seed", "status": "seed"},
-    {"id": "M8", "name": "SOC / IDPS response", "group": "vertical", "package": "examples/policies/soc_seed", "status": "seed"},
+    {"id": "M8", "name": "SOC / IDPS response", "group": "vertical", "package": "research/soc-response", "status": "tested"},
     {"id": "M9", "name": "MCP / A2A gateway", "group": "vertical", "package": None, "status": "planned"},
     {"id": "M10", "name": "Physical AI (civil)", "group": "vertical", "package": None, "status": "planned"},
     {"id": "M11", "name": "Evidence report", "group": "assurance", "package": "rap.evidence", "status": "seed"},
