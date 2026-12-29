@@ -36,7 +36,7 @@ uvicorn app.main:app --app-dir platform/backend --reload --port 8000
 ## Layout
 
 `rap/` library · `filterbreak/` attack harness · `examples/policies/` seed
-policies · `platform/backend/` FastAPI skeleton · `deploy/` · `docs/` · `tests/`
+policies · `research/` evaluated modules · `site/` public site · `platform/backend/` FastAPI skeleton · `deploy/` · `docs/` · `tests/`
 
 ## Build order
 

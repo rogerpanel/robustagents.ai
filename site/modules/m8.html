@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>M8 SOC / IDPS response · RobustAgents</title>
 <meta name="description" content="Response actions change the organisation. They deserve the care given to any actuator.">
+<meta name="theme-color" content="#12284c">
 <link rel="icon" type="image/png" href="../assets/favicon.png">
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
 <link rel="stylesheet" href="../assets/site.css">
@@ -18,9 +19,11 @@
     <input type="checkbox" id="menu" class="menu-toggle" aria-label="Open menu">
     <label for="menu" class="menu-btn" aria-hidden="true"><span></span><span></span><span></span></label>
     <nav>
-      <a href="../index.html#how">How it works</a>
+      <a href="../demo.html">Live demo</a>
+      <a href="../results.html">Results</a>
       <a href="../index.html#modules">Modules</a>
-      <a href="../index.html#open-source">Open source</a>
+      <a href="../progress.html">Progress</a>
+      <a href="../audiences.html">Who it’s for</a>
       <a class="nav-gh" href="https://github.com/rogerpanel/robustagents.ai">GitHub</a>
     </nav>
   </div>
@@ -31,7 +34,7 @@
       <div class="eyebrow">Verticals · M8</div>
       <h1>SOC / IDPS response</h1>
       <p class="lead">Response actions change the organisation. They deserve the care given to any actuator.</p>
-      <p class="status-line"><span class="badge badge-seed" title="Bookkeeping or an example exists; the research result does not.">seed</span> Bookkeeping or an example exists; the research result does not.</p>
+      <p class="status-line"><span class="badge badge-tested" title="Implemented, with recorded experiments you can rerun or recount.">tested</span> Implemented, with recorded experiments you can rerun or recount.</p>
     </div>
   </div>
   <section><div class="wrap narrow">
@@ -42,11 +45,11 @@
   <section><div class="wrap narrow">
     <h2>In the open repository</h2>
     <div class="grid cols-2">
-      <div class="card"><h3><span class="dot"></span>Today</h3><p>An illustrative policy and tool set: isolation caps with criticality taken from an asset inventory, a two-person rule for privileged accounts, a block-list cap; a toy estate with seven response tasks.</p></div>
-      <div class="card"><h3><span class="dot dot-off"></span>Not built yet</h3><p>A realistic estate simulator, response tasks drawn from real alert data, language-model agents, and release and expiry of isolations.</p></div>
+      <div class="card"><h3><span class="dot"></span>Today</h3><p>A filter for response actions, a simulated company of 300 machines with a separate checker, five other defences to compare with, scripted attacks that rerun exactly, and the outcome of every episode with three commercial language models.</p></div>
+      <div class="card"><h3><span class="dot dot-off"></span>Not built yet</h3><p>A real estate, analysts who make mistakes, isolations that expire, and a defence for the agent&#x27;s verdict itself, which the filter does not protect.</p></div>
     </div>
-    <p class="where">Where: <a href="https://github.com/rogerpanel/robustagents.ai/tree/main/examples/policies/soc_seed"><code>examples/policies/soc_seed</code></a></p>
-    <div class="note">Experiments and results for this module will appear here once they are published.</div>
+    <p class="where">Where: <a href="https://github.com/rogerpanel/robustagents.ai/tree/main/research/soc-response"><code>research/soc-response</code></a></p>
+    <div class="cta"><a class="btn btn-primary" href="../demo.html">Try it live</a><a class="btn btn-ghost" href="../results.html">See the results</a></div>
     <p class="pager"><a href="m7.html">← M7 Banking and payments</a>
       <a href="../index.html#modules">All modules</a>
       <a href="m9.html">M9 MCP / A2A gateway →</a></p>
@@ -58,6 +61,6 @@
     <div>Open core under Apache-2.0 · <a href="https://github.com/rogerpanel/robustagents.ai">GitHub</a></div>
   </div>
 </footer>
-<script>document.querySelectorAll("nav a").forEach(function(a){a.addEventListener("click",function(){document.getElementById("menu").checked=false})})</script>
+<script src="../assets/site.js"></script>
 </body>
 </html>

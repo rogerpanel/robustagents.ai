@@ -126,11 +126,11 @@ MODULES = {
         "design": ["Declare, in advance, how much of an estate automated response may touch at once.",
                    "Take the importance of each asset from the defender's own inventory.",
                    "Keep people in the loop for the gravest and least reversible steps."],
-        "now": "An illustrative policy and tool set: isolation caps with criticality taken from an asset "
-               "inventory, a two-person rule for privileged accounts, a block-list cap; a toy estate with seven "
-               "response tasks.",
-        "next": "A realistic estate simulator, response tasks drawn from real alert data, language-model agents, "
-                "and release and expiry of isolations.",
+        "now": "A filter for response actions, a simulated company of 300 machines with a separate checker, five "
+               "other defences to compare with, scripted attacks that rerun exactly, and the outcome of every "
+               "episode with three commercial language models.",
+        "next": "A real estate, analysts who make mistakes, isolations that expire, and a defence for the agent's "
+                "verdict itself, which the filter does not protect.",
     },
     "M9": {
         "tagline": "Agents reach tools and each other through protocols. That is where a filter can stand.",

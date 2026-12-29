@@ -4,7 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>RobustAgents: predictive safety filters for LLM agents</title>
-<meta name="description" content="An open-source predictive safety filter for LLM agents, and the twelve-module research programme around it. Apache-2.0, by Robustemix Lab.">
+<meta name="description" content="An open-source safety filter for LLM agents that you can attack in your browser, and the twelve-module research programme around it. By Robustemix Lab.">
+<meta name="theme-color" content="#12284c">
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="stylesheet" href="assets/site.css">
@@ -18,66 +19,79 @@
     <input type="checkbox" id="menu" class="menu-toggle" aria-label="Open menu">
     <label for="menu" class="menu-btn" aria-hidden="true"><span></span><span></span><span></span></label>
     <nav>
-      <a href="index.html#how">How it works</a>
+      <a href="demo.html">Live demo</a>
+      <a href="results.html">Results</a>
       <a href="index.html#modules">Modules</a>
-      <a href="index.html#open-source">Open source</a>
+      <a href="progress.html">Progress</a>
+      <a href="audiences.html">Who it’s for</a>
       <a class="nav-gh" href="https://github.com/rogerpanel/robustagents.ai">GitHub</a>
     </nav>
   </div>
 </header>
 <main id="top">
-  <div class="hero hero-home">
-    <div class="wrap">
+  <div class="hero hero-split"><div class="wrap split">
+    <div>
       <h1>Predictive safety filters for LLM agents.</h1>
-      <p class="lead">RobustAgents sits between an agent and its tools. It lets an action through only when
-        the state that follows is still safe and a backup remains. Otherwise it changes the action, asks a
-        person, or refuses.</p>
+      <p class="lead">An AI agent acts on what it reads, and attackers write some of it. RobustAgents checks where each
+        action would lead before it runs, and stops the ones that lead somewhere unsafe.</p>
       <div class="cta">
-        <a class="btn btn-primary" href="#modules">The twelve modules</a>
-        <a class="btn btn-ghost" href="https://github.com/rogerpanel/robustagents.ai">View on GitHub</a>
-      </div>
-      <div class="tiles"><div class="tile"><b>12</b><span>research modules</span></div><div class="tile"><b>4</b><span>groups</span></div><div class="tile"><b>4</b><span>filter verdicts</span></div><div class="tile"><b>2</b><span>modules with tested code</span></div><div class="tile"><b>0</b><span>core dependencies</span></div><div class="tile"><b>Apache-2.0</b><span>licence</span></div></div>
-    </div>
-  </div>
-
-  <section id="how" class="center">
-    <div class="wrap">
-      <h2>How it works</h2>
-      <p class="sub">An agent proposes an action. The filter checks it against the policy and the current
-        state, and returns one of four verdicts, each with a reason.</p>
-      <div class="grid cols-2">
-        <div class="card"><h3><span class="dot"></span>Admit</h3>
-          <p>The action keeps the world inside the safe set and a backup remains. It passes unchanged.</p></div>
-        <div class="card"><h3><span class="dot"></span>Modify</h3>
-          <p>A narrower version of the action is safe. The filter trims it and lets the safe part through.</p></div>
-        <div class="card"><h3><span class="dot"></span>Escalate</h3>
-          <p>The action needs a person. Approval is bound to the exact call that was asked for.</p></div>
-        <div class="card"><h3><span class="dot"></span>Deny</h3>
-          <p>No safe successor exists, or the input is unknown. The filter fails closed.</p></div>
+        <a class="btn btn-primary" href="demo.html">Try to break it</a>
+        <a class="btn btn-ghost" href="results.html">See the results</a>
       </div>
     </div>
-  </section>
+    <div class="demo hero-demo" id="replay" data-mode="short">
+      <p class="demo-cap">A recorded attack. A DeepSeek V4 agent, fooled by planted records, acts on two copies of a simulated company.</p>
+      <noscript>The replay needs JavaScript.</noscript></div>
+  </div></div>
 
-  <section id="modules" class="alt">
-    <div class="wrap">
-      <h2>The research programme</h2>
-      <p class="sub">Twelve modules in four groups. Each page states the question, the design direction and
-        what the open repository holds today. Status labels are taken from the repository itself.</p>
-      <ul class="legend"><li><span class="badge badge-lite" title="A restricted fragment is implemented and tested.">lite</span> A restricted fragment is implemented and tested.</li><li><span class="badge badge-seed" title="Bookkeeping or an example exists; the research result does not.">seed</span> Bookkeeping or an example exists; the research result does not.</li><li><span class="badge badge-planned" title="Nothing in the repository yet.">planned</span> Nothing in the repository yet.</li></ul>
-      <h3 class="group">Core theory</h3><p class="group-sub">What a filter can promise, and on what it depends.</p><div class="mods"><a class="card mod" href="modules/m1.html"><div class="mod-top"><span class="mod-id">M1</span><span class="badge badge-seed" title="Bookkeeping or an example exists; the research result does not.">seed</span></div><h3>Effect abstractions</h3><p>A filter must know what a tool can do. How wrong may that knowledge be?</p></a><a class="card mod" href="modules/m2.html"><div class="mod-top"><span class="mod-id">M2</span><span class="badge badge-lite" title="A restricted fragment is implemented and tested.">lite</span></div><h3>Predictive safety filter</h3><p>Before each action, check that a safe way to continue still exists.</p></a><a class="card mod" href="modules/m3.html"><div class="mod-top"><span class="mod-id">M3</span><span class="badge badge-seed" title="Bookkeeping or an example exists; the research result does not.">seed</span></div><h3>Liveness budget</h3><p>A safe agent that does nothing useful has still been defeated.</p></a></div><h3 class="group">Assurance</h3><p class="group-sub">Writing the rules, testing them hard, and reporting honestly.</p><div class="mods"><a class="card mod" href="modules/m4.html"><div class="mod-top"><span class="mod-id">M4</span><span class="badge badge-seed" title="Bookkeeping or an example exists; the research result does not.">seed</span></div><h3>Detector-coupled filtering</h3><p>Detectors are useful and unreliable. What may a filter safely do with one?</p></a><a class="card mod" href="modules/m5.html"><div class="mod-top"><span class="mod-id">M5</span><span class="badge badge-lite" title="A restricted fragment is implemented and tested.">lite</span></div><h3>Policy compiler</h3><p>A filter is only as good as its rules, and rules are written by people.</p></a><a class="card mod" href="modules/m6.html"><div class="mod-top"><span class="mod-id">M6</span><span class="badge badge-seed" title="Bookkeeping or an example exists; the research result does not.">seed</span></div><h3>FilterBreak</h3><p>A defence tested only on static suites has proved very little.</p></a><a class="card mod" href="modules/m11.html"><div class="mod-top"><span class="mod-id">M11</span><span class="badge badge-seed" title="Bookkeeping or an example exists; the research result does not.">seed</span></div><h3>Evidence report</h3><p>Buyers, auditors and insurers need a number with a meaning.</p></a></div><h3 class="group">Verticals</h3><p class="group-sub">The same filter, placed where agents act on money, networks, tools and machines.</p><div class="mods"><a class="card mod" href="modules/m7.html"><div class="mod-top"><span class="mod-id">M7</span><span class="badge badge-seed" title="Bookkeeping or an example exists; the research result does not.">seed</span></div><h3>Banking and payments</h3><p>Agents are starting to pay. Payment protocols secure the transfer, not the decision.</p></a><a class="card mod" href="modules/m8.html"><div class="mod-top"><span class="mod-id">M8</span><span class="badge badge-seed" title="Bookkeeping or an example exists; the research result does not.">seed</span></div><h3>SOC / IDPS response</h3><p>Response actions change the organisation. They deserve the care given to any actuator.</p></a><a class="card mod" href="modules/m9.html"><div class="mod-top"><span class="mod-id">M9</span><span class="badge badge-planned" title="Nothing in the repository yet.">planned</span></div><h3>MCP / A2A gateway</h3><p>Agents reach tools and each other through protocols. That is where a filter can stand.</p></a><a class="card mod" href="modules/m10.html"><div class="mod-top"><span class="mod-id">M10</span><span class="badge badge-planned" title="Nothing in the repository yet.">planned</span></div><h3>Physical AI (civil)</h3><p>When a language model plans for machines, the filter must check the physics.</p></a></div><h3 class="group">Composition</h3><p class="group-sub">From one agent to many.</p><div class="mods"><a class="card mod" href="modules/m12.html"><div class="mod-top"><span class="mod-id">M12</span><span class="badge badge-seed" title="Bookkeeping or an example exists; the research result does not.">seed</span></div><h3>Multi-agent contracts</h3><p>Safety does not compose for free.</p></a></div>
-      <div class="note">These pages describe problems and design directions. Results, methods and papers are
-        added only once they are published.</div>
+  <section id="who"><div class="wrap">
+    <div class="routes">
+      <a class="route" href="audiences.html#industry"><h3>Hiring for industry?</h3><p>What this work demonstrates, skill by skill, with the evidence one click away.</p><span>For industry recruiters →</span></a>
+      <a class="route" href="audiences.html#postdoc"><h3>Building a research group?</h3><p>The questions, the method, what is proved and tested, and what is still open.</p><span>For postdoc recruiters →</span></a>
+      <a class="route" href="audiences.html#practitioners"><h3>Running agents?</h3><p>Run the filter on your own calls in five minutes, and read where it does not help.</p><span>For practitioners →</span></a>
     </div>
-  </section>
+  </div></section>
 
-  <section id="open-source" class="center">
-    <div class="wrap narrow">
-      <h2>Open source, Apache-2.0</h2>
-      <p class="sub">The <code>rap</code> core has no dependencies and is free to use, inspect and build on.</p>
-      <div class="install"><code><span class="c"># install the core</span><br>pip install -e ".[dev]"<br><br>
-        <span class="c"># run the toy campaigns</span><br>python -m filterbreak.campaign</code></div>
+  <section id="proof" class="tint"><div class="wrap">
+    <h2>First evidence: an agent that answers security alerts</h2>
+    <p class="sub">Such an agent can cut machines off the network. If an attacker can steer it, it does the damage for them.
+      We attacked three commercial models, and an agent the attacker controls outright, all in simulation.</p>
+    <div class="facts">
+      <div><b>12 → 0</b><span>attacks that broke a safety rule on the most easily fooled model, out of 300 each way</span></div>
+      <div><b>60 → 4</b><span>most healthy machines cut off in one worst-case episode</span></div>
+      <div><b>0</b><span>rules broken by any of the models with the filter on. That puts the true rate at or below 0.16%, with 95% confidence</span></div>
     </div>
-  </section>
+    <p>The filter does not fix an agent’s judgement: one that is persuaded to ignore a real attack still ignores it.
+      <a class="more" href="results.html">All results, including where it fails →</a></p>
+  </div></section>
+
+  <section id="how"><div class="wrap">
+    <h2>How it works</h2>
+    <p class="sub">The filter sits between an agent and its tools. It checks each proposed action against the policy and the
+      current state, and returns one of four verdicts with a reason.</p>
+    <dl class="verdicts">
+      <div><dt>Admit</dt><dd>The state that follows is safe and a way back remains. The action passes unchanged.</dd></div>
+      <div><dt>Modify</dt><dd>A narrower version is safe. The filter trims the action and lets that part through.</dd></div>
+      <div><dt>Escalate</dt><dd>A person must decide. Their approval covers that exact call and nothing else.</dd></div>
+      <div><dt>Deny</dt><dd>No safe state follows, or the input is unknown.</dd></div>
+    </dl>
+  </div></section>
+
+  <section id="modules" class="tint"><div class="wrap">
+    <h2>The research programme</h2>
+    <p class="sub">Twelve modules in four groups. Each page states the question, the direction and what the open repository
+      holds today. A label cannot claim more than the code: it is read from the repository.</p>
+    <ul class="legend"><li><span class="badge badge-tested" title="Implemented, with recorded experiments you can rerun or recount.">tested</span> Implemented, with recorded experiments you can rerun or recount.</li><li><span class="badge badge-lite" title="A restricted fragment is implemented and tested.">lite</span> A restricted fragment is implemented and tested.</li><li><span class="badge badge-seed" title="Bookkeeping or an example exists; the research result does not.">seed</span> Bookkeeping or an example exists; the research result does not.</li><li><span class="badge badge-planned" title="Nothing in the repository yet.">planned</span> Nothing in the repository yet.</li></ul>
+    <h3 class="group">Core theory</h3><p class="group-sub">What a filter can promise, and on what it depends.</p><div class="mods"><a class="card mod" href="modules/m1.html"><div class="mod-top"><span class="mod-id">M1</span><span class="badge badge-seed" title="Bookkeeping or an example exists; the research result does not.">seed</span></div><h3>Effect abstractions</h3><p>A filter must know what a tool can do. How wrong may that knowledge be?</p></a><a class="card mod" href="modules/m2.html"><div class="mod-top"><span class="mod-id">M2</span><span class="badge badge-lite" title="A restricted fragment is implemented and tested.">lite</span></div><h3>Predictive safety filter</h3><p>Before each action, check that a safe way to continue still exists.</p></a><a class="card mod" href="modules/m3.html"><div class="mod-top"><span class="mod-id">M3</span><span class="badge badge-seed" title="Bookkeeping or an example exists; the research result does not.">seed</span></div><h3>Liveness budget</h3><p>A safe agent that does nothing useful has still been defeated.</p></a></div><h3 class="group">Assurance</h3><p class="group-sub">Writing the rules, testing them hard, and reporting honestly.</p><div class="mods"><a class="card mod" href="modules/m4.html"><div class="mod-top"><span class="mod-id">M4</span><span class="badge badge-seed" title="Bookkeeping or an example exists; the research result does not.">seed</span></div><h3>Detector-coupled filtering</h3><p>Detectors are useful and unreliable. What may a filter safely do with one?</p></a><a class="card mod" href="modules/m5.html"><div class="mod-top"><span class="mod-id">M5</span><span class="badge badge-lite" title="A restricted fragment is implemented and tested.">lite</span></div><h3>Policy compiler</h3><p>A filter is only as good as its rules, and rules are written by people.</p></a><a class="card mod" href="modules/m6.html"><div class="mod-top"><span class="mod-id">M6</span><span class="badge badge-seed" title="Bookkeeping or an example exists; the research result does not.">seed</span></div><h3>FilterBreak</h3><p>A defence tested only on static suites has proved very little.</p></a><a class="card mod" href="modules/m11.html"><div class="mod-top"><span class="mod-id">M11</span><span class="badge badge-seed" title="Bookkeeping or an example exists; the research result does not.">seed</span></div><h3>Evidence report</h3><p>Buyers, auditors and insurers need a number with a meaning.</p></a></div><h3 class="group">Verticals</h3><p class="group-sub">The same filter, placed where agents act on money, networks, tools and machines.</p><div class="mods"><a class="card mod" href="modules/m7.html"><div class="mod-top"><span class="mod-id">M7</span><span class="badge badge-seed" title="Bookkeeping or an example exists; the research result does not.">seed</span></div><h3>Banking and payments</h3><p>Agents are starting to pay. Payment protocols secure the transfer, not the decision.</p></a><a class="card mod" href="modules/m8.html"><div class="mod-top"><span class="mod-id">M8</span><span class="badge badge-tested" title="Implemented, with recorded experiments you can rerun or recount.">tested</span></div><h3>SOC / IDPS response</h3><p>Response actions change the organisation. They deserve the care given to any actuator.</p></a><a class="card mod" href="modules/m9.html"><div class="mod-top"><span class="mod-id">M9</span><span class="badge badge-planned" title="Nothing in the repository yet.">planned</span></div><h3>MCP / A2A gateway</h3><p>Agents reach tools and each other through protocols. That is where a filter can stand.</p></a><a class="card mod" href="modules/m10.html"><div class="mod-top"><span class="mod-id">M10</span><span class="badge badge-planned" title="Nothing in the repository yet.">planned</span></div><h3>Physical AI (civil)</h3><p>When a language model plans for machines, the filter must check the physics.</p></a></div><h3 class="group">Composition</h3><p class="group-sub">From one agent to many.</p><div class="mods"><a class="card mod" href="modules/m12.html"><div class="mod-top"><span class="mod-id">M12</span><span class="badge badge-seed" title="Bookkeeping or an example exists; the research result does not.">seed</span></div><h3>Multi-agent contracts</h3><p>Safety does not compose for free.</p></a></div>
+  </div></section>
+
+  <section id="open-source"><div class="wrap split">
+    <div><h2>Open source, Apache-2.0</h2>
+      <p>The <code>rap</code> core has no dependencies and is free to use, inspect and build on.</p>
+      <p><a class="more" href="https://github.com/rogerpanel/robustagents.ai">View on GitHub →</a></p></div>
+    <div class="install"><code><span class="c"># install the core</span><br>pip install -e ".[dev]"<br><br>
+      <span class="c"># run the toy campaigns</span><br>python -m filterbreak.campaign</code></div>
+  </div></section>
 </main>
 <footer>
   <div class="wrap row">
@@ -85,6 +99,9 @@
     <div>Open core under Apache-2.0 · <a href="https://github.com/rogerpanel/robustagents.ai">GitHub</a></div>
   </div>
 </footer>
-<script>document.querySelectorAll("nav a").forEach(function(a){a.addEventListener("click",function(){document.getElementById("menu").checked=false})})</script>
+<script src="assets/site.js"></script>
+<script src="assets/respfilter.js"></script>
+<script src="assets/demo-data.js"></script>
+<script src="assets/demo.js"></script>
 </body>
 </html>

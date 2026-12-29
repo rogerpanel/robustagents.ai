@@ -103,6 +103,8 @@ rap/                 the library (no dependencies)
   certlog.py, stats.py     hash-chained log; Clopper-Pearson bounds
 filterbreak/         M6  attack harness (toy seed): toy_bank, toy_soc
 examples/policies/   seed policies: banking (M7), SOC response (M8)
+research/soc-response/ M8  the response filter, its simulator, attacks and recorded results
+site/                the public site, generated from the registry and the results
 platform/backend/    FastAPI control plane (skeleton)
 deploy/              deployment notes
 docs/                architecture and module status

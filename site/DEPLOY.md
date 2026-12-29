@@ -3,7 +3,9 @@
 A static site. Cloudflare points the domain at the Hetzner server; Caddy serves
 the files over HTTPS. Nothing here serves the `rap` library or any private repo.
 
-The pages are generated: edit `content.py`, run `python site/build.py`, commit.
+The pages are generated: edit `content.py` (modules), `pages.py` (home, audiences, progress) or
+`m8.py` (results, demo, code), run `python site/build.py`, commit. The build also writes the browser
+data and `downloads/soc-response-filter.zip` from `research/soc-response`.
 
 ## 1. Cloudflare DNS
 
@@ -41,7 +43,7 @@ The site lives in the public repo, so the server can pull it with no credentials
 sudo git clone https://github.com/rogerpanel/robustagents.ai /opt/robustagents.ai
 sudo git -C /opt/robustagents.ai checkout claude/kind-sagan-jrdnml   # until merged to main
 sudo mkdir -p /var/www/robustagents
-sudo cp -r /opt/robustagents.ai/site/assets /opt/robustagents.ai/site/modules /opt/robustagents.ai/site/index.html /var/www/robustagents/
+sudo rsync -a --delete --exclude='*.py' --exclude='*.md' --exclude=Caddyfile --exclude='__pycache__' /opt/robustagents.ai/site/ /var/www/robustagents/
 ```
 
 ## 5. Configure and start Caddy
@@ -57,8 +59,17 @@ Visit `https://robustagents.ai`. The certificate appears within a minute.
 
 ```bash
 sudo git -C /opt/robustagents.ai pull
-sudo cp -r /opt/robustagents.ai/site/assets /opt/robustagents.ai/site/modules /opt/robustagents.ai/site/index.html /var/www/robustagents/
+sudo rsync -a --delete --exclude='*.py' --exclude='*.md' --exclude=Caddyfile --exclude='__pycache__' /opt/robustagents.ai/site/ /var/www/robustagents/
+sudo cp /opt/robustagents.ai/site/Caddyfile /etc/caddy/Caddyfile && sudo systemctl reload caddy
 ```
 
-The web root (`/var/www/robustagents`) holds only these static files. The M8
-experiment repo in `~/m8` is never served.
+`rsync` comes with Ubuntu; if it is missing: `sudo apt install -y rsync`.
+
+## Search engines
+
+The results, demo, code and audience pages carry `noindex`: anyone with the link can read them, search
+engines do not list them. To list them, remove `listed=False` in `build.py` and the `@unlisted` lines in
+the Caddyfile. The home, module and progress pages are listed.
+
+The web root (`/var/www/robustagents`) holds only these static files. No other repository on the server
+is served.
