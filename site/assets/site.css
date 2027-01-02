@@ -326,6 +326,30 @@
   .by a{display:block}
   section,[id]{scroll-margin-top:76px}
 
+  /* flight pages */
+  .picker{display:inline-flex;flex-wrap:wrap;gap:4px;justify-content:center;background:#fff;border:1px solid var(--line);border-radius:12px;padding:4px;margin-bottom:22px}
+  .picker a{margin:0;padding:10px 16px;border-radius:9px;font-size:.9rem;color:var(--muted)}
+  .picker a[aria-current]{background:var(--ink);color:#fff}
+  .wide-demo{max-width:900px;margin:0 auto}
+  .wide-demo .demo-cap,.wide-demo .demo-now{text-align:center}.wide-demo .demo-bar{justify-content:center}
+  .fleet{margin-top:14px}.fleet canvas,canvas.spare{display:block;width:100%}
+  .fleet-head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 16px;margin-bottom:4px}.fleet-head .estate-status{min-height:0}
+  #flight-replay .demo-now{min-height:3.2em}#fl-view .demo-now{min-height:3.4em}
+  .clock{display:flex;align-items:center;gap:12px;font-size:.86rem;font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums}.clock span{flex:0 0 84px}
+  .clock-bar{flex:1;height:6px;border-radius:3px;background:var(--line);overflow:hidden}.clock-bar i{display:block;height:100%;width:0;background:var(--ink-2)}
+  .fleet-key{margin:12px 0 0;font-size:.8rem;gap:4px 16px}
+  .plane{width:0;height:0;border-style:solid;border-width:5px 0 5px 10px;border-color:transparent transparent transparent var(--ours)}
+  .plane.fixed{border-left-color:var(--none)}.plane.done{border-left-color:var(--ok)}.cross{color:var(--bad);font-style:normal;font-weight:700}
+  #fl-view .lab-facts{margin:16px 0 12px}
+  .chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+  .btn:disabled{opacity:.45;cursor:not-allowed}
+  .dp-long .dp-row,.dp-long .dp-axis{grid-template-columns:200px 1fr 84px}
+  .dp-grid+.sub{margin-top:28px}
+  .models{min-width:900px}.models thead th{text-align:center}.models td{text-align:center}
+  .models td:nth-child(2),.models th:nth-child(2){border-left:0;border-right:0}
+  .models td:nth-child(3n+2),.models tr:nth-child(2) th:nth-child(3n+1),.models tr:first-child th[colspan]{border-left:2px solid var(--line)}
+  @media(max-width:620px){.dp-long .dp-row,.dp-long .dp-axis{grid-template-columns:128px 1fr 78px}.dp-long .dp-row{font-size:.82rem}.picker{flex-wrap:nowrap}.picker a{padding:10px 9px;font-size:.8rem;white-space:nowrap}}
+
   @media(max-width:1179px){
     .page{margin-left:0}
     header .brand{display:flex}.bar{height:64px;justify-content:space-between;padding:0 18px}

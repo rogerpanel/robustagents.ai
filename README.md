@@ -104,6 +104,7 @@ rap/                 the library (no dependencies)
 filterbreak/         M6  attack harness (toy seed): toy_bank, toy_soc
 examples/policies/   seed policies: banking (M7), SOC response (M8)
 research/soc-response/ M8  the response filter, its simulator, attacks and recorded results
+research/flight-deadline/ M10  the corridor filter and deadline rule for aircraft, with simulator and recorded results
 site/                the public site, generated from the registry and the results
 platform/backend/    FastAPI control plane (skeleton)
 deploy/              deployment notes

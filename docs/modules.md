@@ -21,7 +21,7 @@ nothing.
 | M7 | Banking and payments | `examples/policies/banking_seed` | seed | An illustrative policy and tool set | Rail-specific irreversibility, mandate consistency, a real pack |
 | M8 | SOC / IDPS response | `research/soc-response` | tested | A filter for response actions with room held back against decoys; a 300-host simulator with an independent checker; five baselines; 6,210 scripted episodes that rerun exactly; recorded outcomes of 3,780 episodes with three models. The toy seed stays in `examples/policies/soc_seed` and `filterbreak/toy_soc.py` | A real estate; analysts who make mistakes; expiry of isolations; a defence for the verdict itself; integration with RobustIDPS.ai |
 | M9 | MCP / A2A gateway | — | planned | | Gateway middleware |
-| M10 | Physical AI (civil) | — | planned | | Bridge to the RobustUAVs.ai flight filter |
+| M10 | Physical AI (civil) | `research/flight-deadline` | tested | A corridor filter and a deadline rule for aircraft flown by an untrusted planner; a fleet simulator with wind and wrong position estimates; simpler defences and ten watchdogs; 2,600 missions that rerun exactly; recorded outcomes of 18,463 scripted missions and 1,875 missions planned by three language models. Simulation only | Shared airspace; obstacles; a richer aircraft model; real flights; bridge to the RobustUAVs.ai flight filter |
 | M11 | Evidence report | `rap.evidence` | seed | The four-number report with Clopper-Pearson intervals | A risk score |
 | M12 | Multi-agent contracts | `rap.contracts` | seed | Additive budget split, checked against the system cap | Flows and approvals across agents; delegation tokens |
 

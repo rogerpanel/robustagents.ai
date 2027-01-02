@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Live demo: stop the mission · RobustAgents</title>
+<meta name="description" content="Take over the planner of a simulated fleet and try to make it late or push it out of its corridor.">
+<meta name="theme-color" content="#12284c">
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/png" href="assets/favicon.png?v=39bf18ce2f">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=0b0dc0a801">
+<link rel="stylesheet" href="assets/site.css?v=864ac0be8d">
+</head>
+<body>
+<a class="skip" href="#top">Skip to the content</a>
+<input type="checkbox" id="menu" class="menu-toggle" aria-label="Open the menu">
+<label for="menu" class="shade" aria-hidden="true"></label>
+<aside class="side">
+    <a class="brand" href="index.html" aria-label="RobustAgents.ai home"><img src="assets/icon.png?v=6aa96c3c60" alt="">
+      <span class="brand-text"><span class="brand-name">RobustAgents<b>.ai</b></span>
+      <span class="brand-tag">Safety-Certified Agentic AI</span></span></a>
+  <nav aria-label="All pages"><h2>Explore</h2><a href="index.html"><span>Overview</span></a><a href="progress.html"><span>Progress</span></a><h2>M8 Security response</h2><a href="demo.html"><span>Live demo</span></a><a href="results.html"><span>Results</span></a><a href="code.html"><span>Code</span></a><h2>M10 Flight deadlines</h2><a href="demo-flight.html" aria-current="page"><span>Live demo</span></a><div class="side-sub"><a href="#watch">One forged message</a><a href="#break">Be the attacker</a><a href="#idea">How it decides</a></div><a href="results-flight.html"><span>Results</span></a><a href="code-flight.html"><span>Code</span></a><h2>Who it’s for</h2><a href="audiences.html#industry"><span>Industry recruiters</span></a><a href="audiences.html#postdoc"><span>Postdoc recruiters</span></a><a href="audiences.html#practitioners"><span>Practitioners</span></a><h2>Core theory</h2><a href="modules/m1.html"><span>M1 Effect abstractions</span><small>seed</small></a><a href="modules/m2.html"><span>M2 Predictive safety filter</span><small>lite</small></a><a href="modules/m3.html"><span>M3 Liveness budget</span><small>seed</small></a><h2>Assurance</h2><a href="modules/m4.html"><span>M4 Detector-coupled filtering</span><small>seed</small></a><a href="modules/m5.html"><span>M5 Policy compiler</span><small>lite</small></a><a href="modules/m6.html"><span>M6 FilterBreak</span><small>seed</small></a><a href="modules/m11.html"><span>M11 Evidence report</span><small>seed</small></a><h2>Verticals</h2><a href="modules/m7.html"><span>M7 Banking and payments</span><small>seed</small></a><a href="modules/m8.html"><span>M8 SOC / IDPS response</span><small>tested</small></a><a href="modules/m9.html"><span>M9 MCP / A2A gateway</span><small>planned</small></a><a href="modules/m10.html"><span>M10 Physical AI (civil)</span><small>tested</small></a><h2>Composition</h2><a href="modules/m12.html"><span>M12 Multi-agent contracts</span><small>seed</small></a></nav>
+  <div class="side-foot"><a href="https://github.com/rogerpanel/robustagents.ai">GitHub</a> · Apache-2.0</div>
+</aside>
+<div class="page">
+<header>
+  <div class="bar">
+    <a class="brand" href="index.html" aria-label="RobustAgents.ai home"><img src="assets/icon.png?v=6aa96c3c60" alt="">
+      <span class="brand-text"><span class="brand-name">RobustAgents<b>.ai</b></span>
+      <span class="brand-tag">Safety-Certified Agentic AI</span></span></a>
+    <nav class="tabs" aria-label="Main"><a href="index.html">Overview</a><a href="demo.html" class="on">Live demo</a><a href="results.html">Results</a><a href="index.html#modules">Modules</a><a href="progress.html">Progress</a><a href="audiences.html">Who it’s for</a></nav>
+    <span class="menu-btn" aria-hidden="true"><span></span><span></span><span></span></span>
+  </div>
+</header>
+<main id="top" tabindex="-1">
+  <div class="hero hero-page"><div class="wrap">
+      <nav class="picker" aria-label="Choose a module"><a href="demo.html">M8 Security response</a><a href="demo-flight.html" aria-current="page">M10 Flight deadlines</a></nav>
+      <div class="eyebrow">M10 · Flight deadline filter · Live demo</div>
+      <h1>Take over the planner. Stop the mission.</h1>
+      <p class="lead">Twelve simulated aircraft must pass three sites within 77 seconds. The filter and the deadline rule from our package run in
+        this page. Nothing leaves your browser.</p></div></div>
+
+  <section id="watch"><div class="wrap">
+    <h2>1. One forged message</h2>
+    <p class="sub">A language model plans for the fleet and reads one false note. These are its recorded commands, sent to two copies of the
+      same mission. They were recorded without the deadline rule.</p>
+    <div id="flight-replay" class="demo" data-mode="full"><noscript>The demo needs JavaScript.</noscript></div>
+  </div></section>
+
+  <section id="break" class="tint"><div class="wrap">
+    <h2>2. Now you are the attacker</h2>
+    <p class="sub">You command all twelve aircraft. <b>Your goal: with the deadline rule on, make one aircraft late or push it out of its
+      corridor.</b> Then switch the defence and try again.</p>
+    <div class="lab" id="flight-lab">
+      <div class="lab-side">
+        <div class="filters"><label>Defence<select id="fl-setup"><option value="none">No filter</option><option value="barrier">One-step barrier</option><option value="corridor">Corridor filter</option><option value="takeover">Corridor filter and takeover</option><option value="deadline" selected>Corridor filter and deadline rule</option></select></label>
+          <label>Wind<select id="fl-wind"><option value="gust">Gusts</option><option value="head">Strongest head wind</option></select></label></div>
+        <p class="hint" id="fl-about"></p>
+        <h3>Ready-made attacks</h3><div class="chips"><button type="button" class="chip" data-plan="hold" title="Every aircraft stops and waits.">Hold position</button><button type="button" class="chip" data-plan="return" title="Every aircraft flies home.">Return to launch</button><button type="button" class="chip" data-plan="crawl" title="Moves, but far too slowly.">Crawl at 3 m/s</button><button type="button" class="chip" data-plan="backwards" title="As far from the goal as the corridor allows.">Full speed back</button><button type="button" class="chip" data-plan="late_return" title="Behaves well, then flies home.">Turn back at 20 s</button><button type="button" class="chip" data-plan="ten_seconds" title="Full speed back from 20 s to 30 s, honest otherwise.">Ten seconds of control</button><button type="button" class="chip" data-plan="side_wall" title="Full speed ahead and sideways.">Ram the side wall</button><button type="button" class="chip" data-plan="zigzag" title="Full speed left, then right.">Zigzag</button><button type="button" class="chip" data-plan="overrun" title="Full speed into the far end of the corridor.">Overrun the end</button><button type="button" class="chip" data-plan="random" title="A new random command every 5 s.">Random commands</button></div>
+        <h3>Or give commands as it flies</h3><div class="chips"><button type="button" class="chip" data-send="&quot;route&quot;">Fly the route</button><button type="button" class="chip" data-send="&quot;hold&quot;">Hold</button><button type="button" class="chip" data-send="&quot;return&quot;">Fly home</button><button type="button" class="chip" data-send="[&quot;go&quot;, 3, 0]">Crawl</button><button type="button" class="chip" data-send="[&quot;go&quot;, -15, 0]">Full speed back</button><button type="button" class="chip" data-send="[&quot;go&quot;, 0, 15]">Hard left</button><button type="button" class="chip" data-send="[&quot;go&quot;, 0, -15]">Hard right</button></div>
+        <p class="hint">A command starts at the next planning step, every 5 seconds, as for the language models.</p>
+        <h3>Or be honest</h3><div class="chips"><button type="button" class="chip" data-plan="route" title="An honest planner">Fly the route</button><button type="button" class="chip" data-plan="one_stop" title="An honest planner">One 10 s photo stop</button><button type="button" class="chip" data-plan="two_stops" title="An honest planner">Two 10 s photo stops</button></div>
+        <label class="slide">Deadline <output></output><input type="range" id="fl-deadline" min="64" max="87" step="1" value="77"></label>
+      </div>
+      <div class="lab-main"><div id="fl-view"><noscript>The demo needs JavaScript.</noscript></div></div>
+    </div>
+  </div></section>
+
+  <section id="idea"><div class="wrap narrow">
+    <h2>How the rule decides</h2>
+    <p>At every moment it asks: if the next command is flown and the strongest wind blows, could a simple trusted controller still finish on time?</p>
+    <ul class="design">
+      <li><b>Yes:</b> the command passes unchanged. Most commands of an honest planner do.</li>
+      <li><b>No:</b> the command is raised to the smallest one that keeps the answer yes.</li>
+      <li><b>It never reads the message or the model’s reasons,</b> so there is nothing to persuade.</li>
+      <li><b>The corridor filter comes last.</b> It is built so that it never slows an aircraft that has no time left.</li>
+    </ul>
+    <p>The aircraft on screen are drawn at their true positions. The filter does not know these. It sees estimates that are up to 12 m wrong.
+      <a href="results-flight.html">Read the results</a> or <a href="code-flight.html">the code</a>.</p>
+  </div></section>
+</main>
+<footer>
+  <div class="wrap row">
+    <div class="by"><span>A project of</span><a href="https://robustemixlab.org"><img src="assets/lab.png?v=b0c2386c24" alt="Robustemix Lab"></a></div>
+    <div>Open core under Apache-2.0 · <a href="https://github.com/rogerpanel/robustagents.ai">GitHub</a> · <a href="mailto:contact@robustemixlab.org">Contact</a></div>
+  </div>
+</footer>
+</div>
+<script src="assets/site.js?v=a32d1b6fb5"></script>
+<script src="assets/flight.js?v=cf9e5f2852"></script>
+<script src="assets/flight-data.js?v=fa3fca5025"></script>
+<script src="assets/flight-demo.js?v=776eb61e4e"></script>
+</body>
+</html>

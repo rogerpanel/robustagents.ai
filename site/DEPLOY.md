@@ -5,7 +5,8 @@ the files over HTTPS. Nothing here serves the `rap` library or any private repo.
 
 The pages are generated: edit `content.py` (modules), `pages.py` (home, audiences, progress) or
 `m8.py` (results, demo, code), run `python site/build.py`, commit. The build also writes the browser
-data and `downloads/soc-response-filter.zip` from `research/soc-response`.
+data and `downloads/soc-response-filter.zip` from `research/soc-response`, and the
+flight pages and `downloads/flight-deadline-filter.zip` from `research/flight-deadline`.
 
 ## 1. Cloudflare DNS
 

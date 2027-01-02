@@ -193,6 +193,7 @@ def results_body() -> str:
                      str(sum(g["refused"] for g in got)), str(sum(g["approvals"] for g in got)), f"{sum(g['contained'] for g in got)}/{len(got)}"]
     options = lambda items: "".join(f'<option value="{e(k)}">{e(v)}</option>' for k, v in items)  # noqa: E731
     return f"""  <div class="hero hero-page"><div class="wrap">
+      {{PICKER}}
       <div class="eyebrow">M8 · SOC response filter · Results</div>
       <h1>The agent can be fooled. The damage stays bounded.</h1>
       <p class="lead">AI agents have begun answering security alerts, and attackers write much of what those agents read.
@@ -286,6 +287,7 @@ def demo_body() -> str:
     presets = "".join(f'<button type="button" class="chip" data-attack="{k}" title="{e(v[1])}">{e(v[0])}</button>' for k, v in ATTACKS.items())
     setups = "".join(f'<option value="{c}"{" selected" if c == "filter" else ""}>{e(SETUPS[c][0])}</option>' for c in CONFIGS)
     return f"""  <div class="hero hero-page"><div class="wrap">
+      {{PICKER}}
       <div class="eyebrow">M8 · SOC response filter · Live demo</div>
       <h1>Hijack the agent. Try to do harm.</h1>
       <p class="lead">The filter from our experiments is running in this page, on the same simulated company. Nothing is
@@ -354,6 +356,7 @@ def code_body() -> str:
     parts = "".join(f'<details class="code"{" open" if i == 0 else ""}><summary><b>{e(label)}</b> <code>{e(path)}</code></summary>'
                     f'<pre tabindex="0"><code>{e((PKG / path).read_text(encoding="utf-8"))}</code></pre></details>' for i, (path, label) in enumerate(CODE))
     return f"""  <div class="hero hero-page"><div class="wrap">
+      {{PICKER}}
       <div class="eyebrow">M8 · SOC response filter · Code</div><h1>Read it before you trust it.</h1>
       <p class="lead">The files that matter, as they are in the package. The filter itself is under 300 lines and has no
         dependencies outside this project.</p>
@@ -400,24 +403,33 @@ def episode_data() -> str:
     return "window.EPISODES=" + json.dumps({"models": models, "variants": variants, "tasks": tasks, "rows": packed}, separators=(",", ":")) + ";\n"
 
 
-def package_files() -> dict[str, bytes]:
+def collect(pkg: Path, name: str) -> dict[str, bytes]:
+    """The files of one research package, with the ``rap`` core and the licence added."""
     out = {}
-    for base, prefix in ((PKG, ""), (ROOT / "rap", "rap/")):
+    for base, prefix in ((pkg, ""), (ROOT / "rap", "rap/")):
         for p in sorted(base.rglob("*")):
             if p.is_file() and "__pycache__" not in p.parts and ".pytest_cache" not in p.parts:
-                out[f"soc-response-filter/{prefix}{p.relative_to(base).as_posix()}"] = p.read_bytes()
-    out["soc-response-filter/LICENSE"] = (ROOT / "LICENSE").read_bytes()
+                out[f"{name}/{prefix}{p.relative_to(base).as_posix()}"] = p.read_bytes()
+    out[f"{name}/LICENSE"] = (ROOT / "LICENSE").read_bytes()
     return out
 
 
-def package() -> bytes:
+def pack(files: dict[str, bytes]) -> bytes:
     buf = io.BytesIO()
     with zipfile.ZipFile(buf, "w", zipfile.ZIP_DEFLATED, compresslevel=9) as z:
-        for name, data in sorted(package_files().items()):
+        for name, data in sorted(files.items()):
             info = zipfile.ZipInfo(name, (1980, 1, 1, 0, 0, 0))
             info.compress_type, info.external_attr = zipfile.ZIP_DEFLATED, 0o644 << 16
             z.writestr(info, data)
     return buf.getvalue()
+
+
+def package_files() -> dict[str, bytes]:
+    return collect(PKG, "soc-response-filter")
+
+
+def package() -> bytes:
+    return pack(package_files())
 
 
 def sha256(data: bytes) -> str:

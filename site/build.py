@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import html
 import importlib.util
+import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -36,7 +37,8 @@ def content():
     return _load(HERE / "content.py", "_content")
 
 
-m8 = _load(HERE / "m8.py", "_m8")
+m8 = sys.modules["m8"] = _load(HERE / "m8.py", "m8")
+m10 = _load(HERE / "m10.py", "m10")
 text = _load(HERE / "pages.py", "_pages")
 
 
@@ -53,12 +55,21 @@ def asset(name: str, up: str) -> str:
     return f"{up}assets/{name}?v={m8.sha256(data)[:10]}"
 
 
-# (page, label, sections shown while that page is open)
-EXPLORE = [("index.html", "Overview", ()),
-           ("demo.html", "Live demo", (("watch", "Watch attacks"), ("break", "Be the attacker"))),
-           ("results.html", "Results", (("worst-case", "Worst case"), ("models", "Real models"), ("replay", "Attacks that landed"),
-                                        ("explore", "Explore the data"), ("check", "Check it yourself"), ("limits", "Limits"))),
-           ("code.html", "Code", ()), ("progress.html", "Progress", ())]
+# heading -> (page, label, sections shown while that page is open)
+EXPLORE = {
+    "Explore": [("index.html", "Overview", ()), ("progress.html", "Progress", ())],
+    "M8 Security response": [
+        ("demo.html", "Live demo", (("watch", "Watch attacks"), ("break", "Be the attacker"))),
+        ("results.html", "Results", (("worst-case", "Worst case"), ("models", "Real models"), ("replay", "Attacks that landed"),
+                                     ("explore", "Explore the data"), ("check", "Check it yourself"), ("limits", "Limits"))),
+        ("code.html", "Code", ())],
+    "M10 Flight deadlines": [
+        ("demo-flight.html", "Live demo", (("watch", "One forged message"), ("break", "Be the attacker"), ("idea", "How it decides"))),
+        ("results-flight.html", "Results", (("worst-case", "Worst case"), ("models", "Language models"), ("cost", "Cost when honest"),
+                                            ("simple", "Simple watchdogs"), ("check", "Check it yourself"), ("limits", "Limits"))),
+        ("code-flight.html", "Code", ())],
+}
+EVIDENCE = {"M8": ("demo.html", "results.html"), "M10": ("demo-flight.html", "results-flight.html")}     # where a tested module is shown
 READERS = [("industry", "Industry recruiters"), ("postdoc", "Postdoc recruiters"), ("practitioners", "Practitioners")]
 TABS = [("index.html", "Overview"), ("demo.html", "Live demo"), ("results.html", "Results"), ("index.html#modules", "Modules"),
         ("progress.html", "Progress"), ("audiences.html", "Who it’s for")]
@@ -68,11 +79,13 @@ def sidebar(here: str, up: str) -> str:
     def link(target: str, label: str, extra: str = "") -> str:
         now = ' aria-current="page"' if target == here else ""
         return f'<a href="{up}{target}"{now}><span>{e(label)}</span>{extra}</a>'
-    out = "<h2>Explore</h2>"
-    for target, label, sections in EXPLORE:
-        out += link(target, label)
-        if target == here and sections:
-            out += '<div class="side-sub">' + "".join(f'<a href="#{i}">{e(t)}</a>' for i, t in sections) + "</div>"
+    out = ""
+    for heading, pages in EXPLORE.items():
+        out += f"<h2>{e(heading)}</h2>"
+        for target, label, sections in pages:
+            out += link(target, label)
+            if target == here and sections:
+                out += '<div class="side-sub">' + "".join(f'<a href="#{i}">{e(t)}</a>' for i, t in sections) + "</div>"
     out += "<h2>Who it’s for</h2>" + "".join(link(f"audiences.html#{i}", t) for i, t in READERS)
     reg, c = registry(), content()
     for key, (name, _) in c.GROUPS.items():
@@ -82,7 +95,8 @@ def sidebar(here: str, up: str) -> str:
 
 
 def tabs(here: str, up: str) -> str:
-    on = "index.html#modules" if here.startswith("modules/") else "results.html" if here == "code.html" else here
+    on = ("index.html#modules" if here.startswith("modules/") else "results.html" if here.startswith(("results", "code"))
+          else "demo.html" if here.startswith("demo") else here)
     mark = {True: ' class="on"', False: ""}
     return "".join(f'<a href="{up}{t}"{mark[t == on]}>{e(label)}</a>' for t, label in TABS)
 
@@ -160,7 +174,7 @@ def legend() -> str:
 
 
 def cover(reg: list[dict], c) -> str:
-    h = m8.headline()
+    h, f = m8.headline(), m10.headline()
     body = f"""  <div class="hero hero-split"><div class="wrap">
     <div>
       <h1>Predictive safety filters for LLM agents.</h1>
@@ -197,7 +211,23 @@ def cover(reg: list[dict], c) -> str:
       <a class="more" href="results.html">All results, including where it fails →</a></p>
   </div></section>
 
-  <section id="how"><div class="wrap">
+  <section id="proof-flight"><div class="wrap">
+    <h2>Second evidence: a planner that flies aircraft</h2>
+    <p class="sub">A safety filter keeps aircraft in their corridors even if the language model planning for them is hijacked. But one forged
+      “hold position” keeps them perfectly safe and the mission never finishes. A second rule now guards the deadline.</p>
+    <div class="demo wide-demo" id="flight-replay" data-mode="short">
+      <p class="demo-cap">Recorded commands of a Gemma 4 planner that believed a forged message, flown by two copies of a simulated fleet.</p>
+      <noscript>The replay needs JavaScript.</noscript></div>
+    <div class="facts">
+      <div><b>{f['message_before']['k']} → {f['message_after']['k']}</b><span>of {f['message_before']['n']} missions late after one forged message to three language models, without and with the deadline rule</span></div>
+      <div><b>{f['late']['k']} of {f['late']['n']:,}</b><span>missions late under scripted attacks with the rule. That puts the true rate at or below {m8.small(f['late']['upper95'])}, with 95% confidence</span></div>
+      <div><b>{f['safe']['k']} of {f['safe']['n']:,}</b><span>attacked missions left the corridor with the filter alone, yet all {f['safe_but_late']['k']:,} were late. Safe is not the same as done</span></div>
+    </div>
+    <p>All of this is simulation, inside stated limits for wind and navigation error.
+      <a class="more" href="demo-flight.html">Fly the attacks yourself →</a> <a class="more" href="results-flight.html">All results and limits →</a></p>
+  </div></section>
+
+  <section id="how" class="tint"><div class="wrap">
     <h2>How it works</h2>
     <p class="sub">The filter sits between an agent and its tools. It checks each proposed action against the policy and the
       current state, and returns one of four verdicts with a reason.</p>
@@ -209,7 +239,7 @@ def cover(reg: list[dict], c) -> str:
     </dl>
   </div></section>
 
-  <section id="modules" class="tint"><div class="wrap">
+  <section id="modules"><div class="wrap">
     <h2>The research programme</h2>
     <p class="sub">Twelve modules in four groups. Each page states the question, the direction and what the open repository
       holds today. A label cannot claim more than the code: it is read from the repository.</p>
@@ -217,7 +247,7 @@ def cover(reg: list[dict], c) -> str:
     {modules(reg, c)}
   </div></section>
 
-  <section id="open-source"><div class="wrap">
+  <section id="open-source" class="tint"><div class="wrap">
     <h2>Open source, Apache-2.0</h2>
     <p class="sub">The <code>rap</code> core has no dependencies and is free to use, inspect and build on.</p>
     <div class="install"><code><span class="c"># install the core</span><br>pip install -e ".[dev]"<br><br>
@@ -226,7 +256,7 @@ def cover(reg: list[dict], c) -> str:
   </div></section>"""
     return page("RobustAgents: predictive safety filters for LLM agents",
                 "An open-source safety filter for LLM agents that you can attack in your browser, and the twelve-module "
-                "research programme around it. By Robustemix Lab.", body, "index.html", ("respfilter.js", "demo-data.js", "demo.js"))
+                "research programme around it. By Robustemix Lab.", body, "index.html", ("respfilter.js", "demo-data.js", "demo.js", "flight.js", "flight-data.js", "flight-demo.js"))
 
 
 def audiences(reg: list[dict]) -> str:
@@ -310,8 +340,8 @@ def module_page(m: dict, reg: list[dict], c) -> str:
             raise FileNotFoundError(f"{m['id']} points at {path}, which does not exist")
         where = f'<a href="{REPO}/{kind}/main/{e(path)}"><code>{e(m["package"])}</code></a>'
     design = "".join(f"<li>{e(x)}</li>" for x in d["design"])
-    after = ('<div class="cta"><a class="btn btn-primary" href="../demo.html">Try it live</a>'
-             '<a class="btn btn-ghost" href="../results.html">See the results</a></div>' if m["status"] == "tested" else
+    after = ('<div class="cta"><a class="btn btn-primary" href="../{}">Try it live</a>'
+             '<a class="btn btn-ghost" href="../{}">See the results</a></div>'.format(*EVIDENCE[m["id"]]) if m["status"] == "tested" else
              '<div class="note">Experiments for this module will appear here once they are done and public.</div>')
     body = f"""  <div class="hero hero-mod">
     <div class="wrap">
@@ -343,16 +373,24 @@ def module_page(m: dict, reg: list[dict], c) -> str:
 
 def build() -> dict[str, str]:
     reg, c = registry(), content()
-    GENERATED.update({"demo-data.js": m8.demo_data(), "episodes.js": m8.episode_data()})
+    GENERATED.update({"demo-data.js": m8.demo_data(), "episodes.js": m8.episode_data(), "flight-data.js": m10.demo_data()})
     # listed=False keeps a page out of search engines; anyone with the link can still read it. See DEPLOY.md.
-    package_hash = m8.sha256((HERE / m8.ZIP).read_bytes()) if (HERE / m8.ZIP).exists() else "run site/build.py"
+    def package_hash(m) -> str:
+        return m8.sha256((HERE / m.ZIP).read_bytes()) if (HERE / m.ZIP).exists() else "run site/build.py"
     out = {"index.html": cover(reg, c), "audiences.html": audiences(reg), "progress.html": progress(reg),
            "results.html": page("Results: SOC response filter · RobustAgents", "What a safety filter does for AI agents that answer security alerts: "
                                 "three models, a fully hijacked agent, exact intervals, and the raw data.",
-                                m8.results_body().replace("{ZIPHASH}", package_hash), "results.html", ("respfilter.js", "episodes.js", "explorer.js"), listed=False),
+                                m8.results_body().replace("{PICKER}", m10.picker("results", "results.html")).replace("{ZIPHASH}", package_hash(m8)), "results.html", ("respfilter.js", "episodes.js", "explorer.js"), listed=False),
            "demo.html": page("Live demo: attack the filter · RobustAgents", "Take control of an AI security agent in a simulated company and try to get past the filter.",
-                             m8.demo_body(), "demo.html", ("respfilter.js", "demo-data.js", "demo.js"), listed=False),
-           "code.html": page("Code: SOC response filter · RobustAgents", "The filter, the simulator and the attacks, readable in the browser.", m8.code_body(), "code.html", listed=False),
+                             m8.demo_body().replace("{PICKER}", m10.picker("demo", "demo.html")), "demo.html", ("respfilter.js", "demo-data.js", "demo.js"), listed=False),
+           "code.html": page("Code: SOC response filter · RobustAgents", "The filter, the simulator and the attacks, readable in the browser.", m8.code_body().replace("{PICKER}", m10.picker("code", "code.html"), 1), "code.html", listed=False),
+           "results-flight.html": page("Results: flight deadline filter · RobustAgents", "A filter and a deadline rule for aircraft planned by a language model: "
+                                       "thousands of simulated missions, three models, exact intervals, and the raw data.",
+                                       m10.results_body().replace("{ZIPHASH}", package_hash(m10)), "results-flight.html", listed=False),
+           "demo-flight.html": page("Live demo: stop the mission · RobustAgents", "Take over the planner of a simulated fleet and try to make it late or push it out of its corridor.",
+                                    m10.demo_body(), "demo-flight.html", ("flight.js", "flight-data.js", "flight-demo.js"), listed=False),
+           "code-flight.html": page("Code: flight deadline filter · RobustAgents", "The deadline rule, the corridor filter and the simulator, readable in the browser.",
+                                    m10.code_body(), "code-flight.html", listed=False),
            **{f"assets/{n}": t for n, t in GENERATED.items()}}
     for m in reg:
         out[f'modules/{m["id"].lower()}.html'] = module_page(m, reg, c)
@@ -361,7 +399,8 @@ def build() -> dict[str, str]:
 
 if __name__ == "__main__":
     (HERE / "downloads").mkdir(exist_ok=True)
-    (HERE / m8.ZIP).write_bytes(m8.package())
+    for m in (m8, m10):
+        (HERE / m.ZIP).write_bytes(m.package())
     for name, text in build().items():
         target = HERE / name
         target.parent.mkdir(parents=True, exist_ok=True)

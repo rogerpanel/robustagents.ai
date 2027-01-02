@@ -13,7 +13,7 @@ site_build = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(site_build)
 
 sys.path.insert(0, str(ROOT / "site"))
-m8 = site_build.m8
+m8, m10 = site_build.m8, site_build.m10
 
 # Venues and review status do not belong on the site or in the package.
 PRIVATE = re.compile(r"usenix|sec\W?'?27|ndss|oakland|ieee s&p|ccs 20|"
@@ -36,9 +36,10 @@ def test_committed_pages_match_a_fresh_build():
         assert (ROOT / "site" / name).read_text(encoding="utf-8") == text, f"{name} is stale: run site/build.py"
 
 
-def test_the_download_holds_the_current_package():
-    with zipfile.ZipFile(ROOT / "site" / m8.ZIP) as z:
-        assert {n: z.read(n) for n in z.namelist()} == m8.package_files(), "stale: run site/build.py"
+def test_the_downloads_hold_the_current_packages():
+    for m in (m8, m10):
+        with zipfile.ZipFile(ROOT / "site" / m.ZIP) as z:
+            assert {n: z.read(n) for n in z.namelist()} == m.package_files(), f"{m.ZIP} is stale: run site/build.py"
 
 
 def test_every_registered_module_has_a_page_with_its_registry_status():
@@ -50,7 +51,7 @@ def test_every_registered_module_has_a_page_with_its_registry_status():
 
 def test_no_venues_or_private_names_on_the_site_or_in_the_package():
     texts = dict(site_build.build())
-    texts.update({n: d.decode("utf-8") for n, d in m8.package_files().items()
+    texts.update({n: d.decode("utf-8") for n, d in {**m8.package_files(), **m10.package_files()}.items()
                   if not n.endswith("/LICENSE")})        # the Apache text itself says "submitted to"
     texts.update({p.name: p.read_text(encoding="utf-8") for p in (ROOT / "site").glob("*.py")})
     for name, text in texts.items():
@@ -69,7 +70,12 @@ def test_only_evaluated_modules_show_rates():
 def test_pages_with_results_are_kept_out_of_search_engines():
     for name, text in site_build.build().items():
         if name.endswith(".html"):
-            assert ("noindex" in text) == (name in ("results.html", "demo.html", "code.html", "audiences.html")), name
+            assert ("noindex" in text) == name.startswith(("results", "demo", "code", "audiences")), name
+
+
+def test_every_tested_module_has_a_demo_and_results():
+    tested = {m["id"] for m in site_build.registry() if m["status"] == "tested"}
+    assert tested == set(site_build.EVIDENCE)
 
 
 def test_every_internal_link_and_anchor_exists():

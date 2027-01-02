@@ -22,7 +22,7 @@ REGISTRY: list[dict] = [
     {"id": "M7", "name": "Banking and payments", "group": "vertical", "package": "examples/policies/banking_seed", "status": "seed"},
     {"id": "M8", "name": "SOC / IDPS response", "group": "vertical", "package": "research/soc-response", "status": "tested"},
     {"id": "M9", "name": "MCP / A2A gateway", "group": "vertical", "package": None, "status": "planned"},
-    {"id": "M10", "name": "Physical AI (civil)", "group": "vertical", "package": None, "status": "planned"},
+    {"id": "M10", "name": "Physical AI (civil)", "group": "vertical", "package": "research/flight-deadline", "status": "tested"},
     {"id": "M11", "name": "Evidence report", "group": "assurance", "package": "rap.evidence", "status": "seed"},
     {"id": "M12", "name": "Multi-agent contracts", "group": "composition", "package": "rap.contracts", "status": "seed"},
 ]

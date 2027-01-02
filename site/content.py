@@ -145,16 +145,20 @@ MODULES = {
         "next": "Gateway middleware.",
     },
     "M10": {
-        "tagline": "When a language model plans for machines, the filter must check the physics.",
-        "question": "Can a predictive filter between a language-model planner and physical machines keep them "
-                    "inside their permitted envelope, without trusting the planner or a model-written rule set?",
-        "why": "A planner that can be talked into an unsafe plan is dangerous in a different way when the plan "
-               "moves hardware. Civil applications only.",
+        "tagline": "When a language model plans for machines, staying safe is not enough. The mission must also finish.",
+        "question": "Can a filter between a language-model planner and a fleet of aircraft keep them inside their corridors "
+                    "and still finish the mission on time, whatever the planner has been told?",
+        "why": "A safety filter stops unsafe commands. It does not stop a forged message that tells every aircraft to wait. "
+               "The fleet stays perfectly safe and the mission fails. Civil applications only.",
         "design": ["Check each command against a physical model, not against the planner's own account.",
-                   "Bound how much of a mission can be denied, as well as how far safety can be pushed.",
-                   "Use measured constants from real hardware, not assumed ones."],
-        "now": "Nothing in the repository yet.",
-        "next": "A bridge to an existing flight filter.",
+                   "Treat the deadline as a limit like a wall: keep a trusted controller able to finish after every command.",
+                   "Change a command only as far as needed, so an honest planner keeps its freedom.",
+                   "State the wind and navigation errors the guarantee allows for, and show what happens beyond them."],
+        "now": "A corridor filter and a deadline rule, a simulator of a fleet in wind with wrong position estimates, simpler defences "
+               "and ten watchdogs to compare with, a campaign that reruns exactly, and the outcome of every recorded "
+               "mission with scripted attackers and three open-weight language models. All of it is simulation.",
+        "next": "Shared airspace, obstacles, a richer aircraft model, real flights, and the bridge to the flight filter of "
+                "RobustUAVs.ai.",
     },
     "M11": {
         "tagline": "Buyers, auditors and insurers need a number with a meaning.",

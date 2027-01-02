@@ -20,6 +20,6 @@ dev = ["pytest>=8", "httpx>=0.28", "fastapi>=0.115.6"]
 packages = ["rap", "filterbreak"]
 
 [tool.pytest.ini_options]
-testpaths = ["tests", "research/soc-response/tests"]
+testpaths = ["tests", "research/soc-response/tests", "research/flight-deadline/tests"]
 pythonpath = [".", "platform/backend"]
 addopts = "--import-mode=importlib"
